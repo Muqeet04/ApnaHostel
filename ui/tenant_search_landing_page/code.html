@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Tenant Landing Page - HostelPro</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "on-error-container": "#93000a",
+                        "on-primary": "#ffffff",
+                        "on-tertiary": "#ffffff",
+                        "surface-container-high": "#e6e8ea",
+                        "secondary-container": "#d5e3fc",
+                        "secondary-fixed": "#d5e3fc",
+                        "primary-fixed": "#93f2f2",
+                        "on-secondary-fixed-variant": "#3a485b",
+                        "background": "#f7f9fb",
+                        "tertiary-fixed-dim": "#ffb692",
+                        "tertiary": "#8b4823",
+                        "primary": "#006565",
+                        "on-background": "#191c1e",
+                        "outline-variant": "#bdc9c8",
+                        "surface-container-highest": "#e0e3e5",
+                        "on-primary-container": "#e3fffe",
+                        "on-secondary": "#ffffff",
+                        "primary-container": "#008080",
+                        "secondary": "#515f74",
+                        "error": "#ba1a1a",
+                        "surface-container-low": "#f2f4f6",
+                        "on-primary-fixed": "#002020",
+                        "on-error": "#ffffff",
+                        "surface": "#f7f9fb",
+                        "on-secondary-fixed": "#0d1c2e",
+                        "surface-dim": "#d8dadc",
+                        "on-surface": "#191c1e",
+                        "surface-bright": "#f7f9fb",
+                        "surface-container": "#eceef0",
+                        "surface-variant": "#e0e3e5",
+                        "tertiary-fixed": "#ffdbcb",
+                        "on-secondary-container": "#57657a",
+                        "outline": "#6e7979",
+                        "inverse-surface": "#2d3133",
+                        "on-primary-fixed-variant": "#004f4f",
+                        "inverse-primary": "#76d6d5",
+                        "tertiary-container": "#a96039",
+                        "secondary-fixed-dim": "#b9c7df",
+                        "on-tertiary-fixed": "#341100",
+                        "on-tertiary-container": "#fff9f7",
+                        "primary-fixed-dim": "#76d6d5",
+                        "on-tertiary-fixed-variant": "#733512",
+                        "surface-container-lowest": "#ffffff",
+                        "surface-tint": "#006a6a",
+                        "inverse-on-surface": "#eff1f3",
+                        "error-container": "#ffdad6",
+                        "on-surface-variant": "#3e4949"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.125rem",
+                        "lg": "0.25rem",
+                        "xl": "0.5rem",
+                        "full": "0.75rem"
+                    },
+                    "spacing": {
+                        "margin": "32px",
+                        "gutter": "24px",
+                        "sm": "12px",
+                        "xs": "4px",
+                        "base": "8px",
+                        "md": "24px",
+                        "lg": "40px",
+                        "xl": "64px"
+                    },
+                    "fontFamily": {
+                        "body-md": ["Inter"],
+                        "label-md": ["Inter"],
+                        "h1": ["Inter"],
+                        "h3": ["Inter"],
+                        "h2": ["Inter"],
+                        "label-sm": ["Inter"],
+                        "body-lg": ["Inter"],
+                        "body-sm": ["Inter"]
+                    },
+                    "fontSize": {
+                        "body-md": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
+                        "label-md": ["14px", { "lineHeight": "20px", "letterSpacing": "0.05em", "fontWeight": "500" }],
+                        "h1": ["36px", { "lineHeight": "44px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+                        "h3": ["24px", { "lineHeight": "32px", "fontWeight": "600" }],
+                        "h2": ["30px", { "lineHeight": "38px", "letterSpacing": "-0.01em", "fontWeight": "600" }],
+                        "label-sm": ["12px", { "lineHeight": "16px", "fontWeight": "600" }],
+                        "body-lg": ["18px", { "lineHeight": "28px", "fontWeight": "400" }],
+                        "body-sm": ["14px", { "lineHeight": "20px", "fontWeight": "400" }]
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-background text-on-background min-h-screen flex flex-col font-body-md text-body-md antialiased">
+<!-- TopNavBar -->
+<nav class="fixed top-0 w-full z-50 flex justify-between items-center px-6 h-16 bg-white dark:bg-slate-900 1px border-slate-200 dark:border-slate-800">
+<div class="flex items-center gap-gutter">
+<span class="text-xl font-black text-teal-800 dark:text-teal-200 tracking-tight">HostelPro</span>
+<div class="hidden md:flex items-center gap-md h-full mt-4">
+<a class="text-teal-600 dark:text-teal-400 border-b-2 border-teal-600 font-semibold pb-4 font-['Inter'] text-sm tracking-tight hover:bg-slate-50 dark:hover:bg-slate-800/50 transition-colors active:opacity-80 transition-all duration-200" href="#">Search</a>
+<a class="text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-100 font-['Inter'] text-sm tracking-tight pb-4 hover:bg-slate-50 dark:hover:bg-slate-800/50 transition-colors active:opacity-80 transition-all duration-200" href="#">My Bookings</a>
+<a class="text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-100 font-['Inter'] text-sm tracking-tight pb-4 hover:bg-slate-50 dark:hover:bg-slate-800/50 transition-colors active:opacity-80 transition-all duration-200" href="#">Profile</a>
+</div>
+</div>
+<div class="flex items-center gap-base">
+<div class="hidden sm:flex gap-base">
+<button class="p-2 text-slate-500 hover:bg-slate-50 rounded-full transition-colors"><span class="material-symbols-outlined text-[20px]">notifications</span></button>
+<button class="p-2 text-slate-500 hover:bg-slate-50 rounded-full transition-colors"><span class="material-symbols-outlined text-[20px]">settings</span></button>
+<button class="p-2 text-slate-500 hover:bg-slate-50 rounded-full transition-colors"><span class="material-symbols-outlined text-[20px]">help</span></button>
+</div>
+<button class="font-label-md text-label-md text-teal-600 dark:text-teal-400 border border-teal-600 rounded px-4 py-2 hover:bg-slate-50 transition-colors ml-sm">Switch to Tenant</button>
+<img alt="Administrator profile picture" class="w-8 h-8 rounded-full ml-sm object-cover border border-outline-variant" data-alt="A close-up, professional headshot of a confident administrator. The individual has a friendly expression and is wearing modern business casual attire. The lighting is bright and evenly distributed, creating a clean, trustworthy aesthetic typical of a corporate directory. The background is a soft, out-of-focus modern office space, reinforcing a professional light-mode UI style with subtle cool-toned accents." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCbimzx_PtTNo84IzyDTe_3vtZLtJkdnb83bxWCqOgBGhbwsFGSSANgp8TBddUxFjWy7UaPvJ0_p7cs7SsI90_zoKQJ886q4FyoJRROxBQxKVbr1y3R_61WjZBySA_SIgoZ8XkORESah68EWmu_gpIr4k-XdXuYY4EhTLXvlB0YFzzYu85Wi-YrVRV2-QvfPIwlu4EctmK1-Ssi85ZYXTnzdJXXiea1lUzePsXcQmvHRZcajnPywSdx1-hSqCaYES3esqQX-YWud-PV"/>
+</div>
+</nav>
+<!-- Main Content Canvas -->
+<main class="flex-grow pt-[80px] pb-xl px-margin md:px-xl max-w-[1440px] mx-auto w-full">
+<!-- Hero Search Section -->
+<section class="mb-xl relative rounded-xl overflow-hidden bg-surface-container-low border border-surface-container-highest flex flex-col items-center justify-center py-xl px-md min-h-[400px]">
+<div class="absolute inset-0 z-0">
+<img alt="Hero background" class="w-full h-full object-cover opacity-20" data-alt="A wide, sweeping shot of a clean, modern, brightly lit interior space, possibly a contemporary co-living lounge or upscale hostel common area. The image features sleek furniture, large windows letting in abundant natural light, and a minimalist design. The overall mood is welcoming, organized, and reliable, perfectly suited for a light-mode corporate hospitality interface. The color palette emphasizes crisp whites, soft slate grays, and muted teal accents." src="https://lh3.googleusercontent.com/aida-public/AB6AXuC8cvZp4zWZ1gvxmo7EpmCTUxsgU3_3giS20yyRW6MjnY1mgdMD4AWSdzzV9W7p6gJ79H7w6iRTTI8p1I4L-iR30pI5v6ZZgZNiIkZpNTT3rlIsfPcwD9GovYRiO62vvpm_zDNURmLt2l3nWmOULLrth2y2PUcGCWhR0RMuzEMYxWtOKk2pmuUdfB0wyZAUzhgjKjtze7RW1JCfLMX7LROfhJYxQSi0KTwjxufsB5Lj4L2XCb_S5gZsPwRxlDiTnyIjCW5XVVl1I2vO"/>
+<div class="absolute inset-0 bg-gradient-to-b from-surface/80 to-surface"></div>
+</div>
+<div class="relative z-10 w-full max-w-4xl flex flex-col items-center text-center">
+<h1 class="font-h1 text-h1 text-on-surface mb-md">Find Your Next Home</h1>
+<p class="font-body-lg text-body-lg text-secondary mb-lg max-w-2xl">Discover comfortable, reliable, and verified hostels near your university or workplace.</p>
+<!-- Search Bar -->
+<div class="w-full bg-surface-container-lowest rounded-full shadow-[0px_4px_20px_rgba(0,0,0,0.05)] border border-outline-variant p-2 flex flex-col sm:flex-row items-center gap-2">
+<div class="flex-grow flex items-center px-4 w-full sm:w-auto sm:border-r border-outline-variant">
+<span class="material-symbols-outlined text-outline mr-2">location_on</span>
+<input class="w-full bg-transparent border-none focus:ring-0 text-on-surface font-body-md placeholder:text-outline p-2" placeholder="City, University, or Workplace" type="text"/>
+</div>
+<div class="flex-grow flex items-center px-4 w-full sm:w-auto">
+<span class="material-symbols-outlined text-outline mr-2">calendar_month</span>
+<input class="w-full bg-transparent border-none focus:ring-0 text-on-surface font-body-md placeholder:text-outline p-2" placeholder="Move-in Date" type="text"/>
+</div>
+<button class="w-full sm:w-auto bg-primary-container text-on-primary font-label-md text-label-md px-8 py-3 rounded-full hover:bg-surface-tint transition-colors flex items-center justify-center whitespace-nowrap">
+<span class="material-symbols-outlined mr-2">search</span> Search
+                    </button>
+</div>
+</div>
+</section>
+<!-- Recent Searches (Assuming Logged In) -->
+<section class="mb-xl">
+<h2 class="font-h3 text-h3 text-on-surface mb-md">Recent Searches</h2>
+<div class="flex flex-wrap gap-md">
+<div class="bg-surface-container-lowest border border-outline-variant rounded-lg p-4 flex items-center gap-sm hover:border-primary-container transition-colors cursor-pointer">
+<div class="bg-surface-container-low p-2 rounded-full">
+<span class="material-symbols-outlined text-secondary">history</span>
+</div>
+<div>
+<p class="font-label-md text-label-md text-on-surface">Berlin Technical University</p>
+<p class="font-body-sm text-body-sm text-secondary">Oct 1 - Dec 31</p>
+</div>
+</div>
+<div class="bg-surface-container-lowest border border-outline-variant rounded-lg p-4 flex items-center gap-sm hover:border-primary-container transition-colors cursor-pointer">
+<div class="bg-surface-container-low p-2 rounded-full">
+<span class="material-symbols-outlined text-secondary">history</span>
+</div>
+<div>
+<p class="font-label-md text-label-md text-on-surface">Mitte District, Berlin</p>
+<p class="font-body-sm text-body-sm text-secondary">Any dates</p>
+</div>
+</div>
+</div>
+</section>
+<!-- Popular Cities Bento Grid -->
+<section>
+<h2 class="font-h3 text-h3 text-on-surface mb-md">Popular Cities</h2>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-gutter">
+<div class="col-span-1 md:col-span-2 group relative rounded-xl overflow-hidden aspect-[2/1] border border-outline-variant cursor-pointer">
+<img alt="Berlin cityscape" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" data-alt="A bright, high-resolution architectural photograph of a modern city skyline, specifically Berlin. The image is taken during golden hour, but the lighting is crisp and clear, maintaining a professional and clean aesthetic. The cityscape includes iconic structures alongside contemporary buildings. The color palette is dominated by clear sky blues, soft grays of the architecture, and subtle warm tones from the sunlight, fitting seamlessly into a light-mode corporate UI." data-location="Berlin" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDA9fI427SKj2juqmMespuuw9VSbtXKqA7c0zUCIm7PgddihcCZpKH5qD0VY_fCiUIqr5lTe1dGniVbzjuCmjuNjO8wSs-RAbDewUya-V1x3d8XIBoYLY884d3nBAMlJ7ZVA2b_sLv8Q6pVqpaE6qa_AoTGNfD02v8jLTm82dJcxNK0Xt0sIMSwvathlfnkEj3rI4Pd_dVIomZnWOoClxT1vp1nXzU5M5RRljqfdEJVXXwRWM21FLXn1aKl2-0acNwttOH0EeHZNpfI"/>
+<div class="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent"></div>
+<div class="absolute bottom-0 left-0 p-lg w-full flex justify-between items-end">
+<div>
+<h3 class="font-h2 text-h2 text-white mb-xs">Berlin</h3>
+<p class="font-body-md text-body-md text-white/80">142 verified properties</p>
+</div>
+<div class="bg-white/20 backdrop-blur-md border border-white/30 rounded-full p-2 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity">
+<span class="material-symbols-outlined text-white">arrow_forward</span>
+</div>
+</div>
+</div>
+<div class="col-span-1 group relative rounded-xl overflow-hidden aspect-square md:aspect-auto border border-outline-variant cursor-pointer">
+<img alt="London cityscape" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" data-alt="A clear, professional daytime photograph of a classic yet modernized European city street, suggestive of London. The scene is well-lit, emphasizing clean lines and organized urban planning. The architecture blends historic facades with modern glass elements. The color palette is characterized by soft overcast whites, structural grays, and occasional muted reds from city details. The overall vibe is structured, reliable, and corporate." data-location="London" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCCOpXiXCJcVhOIeJUVQ8lAmITNarVAWRknS17r4wDr7uLUvK5vzI8Di38tfCyn1nz5Q7tv1_VnskjsO-Z1CzEAbey_9vBUuX2j57O3GAvdg78hhqIwU4oRF571IpT1Dky-FdAZwv1P4YRO1XbwKSqgcJhMYhkSQT0OzeHvT-KkjPP0BH2g0924aveSpccPbSC82EiSxXatQf79Vq8W_cMN0UgKjWKJH9A8ZY-zVG98vRAgAL636kYOgTkBSGb1g1Ib__O7kRlm5CDh"/>
+<div class="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent"></div>
+<div class="absolute bottom-0 left-0 p-md w-full flex justify-between items-end">
+<div>
+<h3 class="font-h3 text-h3 text-white mb-xs">London</h3>
+<p class="font-body-sm text-body-sm text-white/80">89 verified properties</p>
+</div>
+<div class="bg-white/20 backdrop-blur-md border border-white/30 rounded-full p-2 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity">
+<span class="material-symbols-outlined text-white text-[20px]">arrow_forward</span>
+</div>
+</div>
+</div>
+<div class="col-span-1 group relative rounded-xl overflow-hidden aspect-square border border-outline-variant cursor-pointer">
+<img alt="Paris cityscape" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" data-alt="A crisp, high-angle shot of a European metropolis, indicative of Paris, featuring wide, orderly avenues and uniform rooftop designs. The image is bright and airy, bathed in soft daylight that minimizes harsh shadows. The color scheme is elegant and restrained, relying on stone grays, pale sky blues, and subtle beige undertones. The composition conveys efficiency and premium quality, aligning with a high-end management platform aesthetic." data-location="Paris" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCRBxRlHntU28rcCDI6DRfOrRufdjiwiavJ-GS0wenmV7Q4LdFs2fxgUuXdptbGy0EIH0CUoe2WATBm5WT8JOQsQS4Z6gi697QDY6qaFZVgIQUqzFcArJ_1hLDOpIgAAXX3JAvuwWudSLM5PopScp0jMETAUqc6Kz_dbWoTxQwGH7YVJyInxoRTH4VNv0BaWJpVmFvX4y4yzs3WRnFDhF_jO-0-uemsCb1kHt6nhaVibhDbOa--drrqHwTPmgTuYVxKWT5mfQJJ56i-"/>
+<div class="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent"></div>
+<div class="absolute bottom-0 left-0 p-md w-full flex justify-between items-end">
+<div>
+<h3 class="font-h3 text-h3 text-white mb-xs">Paris</h3>
+<p class="font-body-sm text-body-sm text-white/80">64 verified properties</p>
+</div>
+<div class="bg-white/20 backdrop-blur-md border border-white/30 rounded-full p-2 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity">
+<span class="material-symbols-outlined text-white text-[20px]">arrow_forward</span>
+</div>
+</div>
+</div>
+<div class="col-span-1 group relative rounded-xl overflow-hidden aspect-square border border-outline-variant cursor-pointer">
+<img alt="Amsterdam cityscape" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" data-alt="A pristine, well-composed photograph of a vibrant European canal city, reminiscent of Amsterdam. The scene captures neat rows of historic buildings reflecting in calm waters under a bright, clear sky. The lighting is even and natural, ensuring no loss of detail in shadows. The visual style is functional and inviting, with a palette of soft brick reds, cool water blues, and clean white architectural accents, perfect for a professional UI layout." data-location="Amsterdam" src="https://lh3.googleusercontent.com/aida-public/AB6AXuChsq4G8WX2MsDpOaHcYF0mDw-9h1tmB1_YFOeCnQ-EGxqUyOykbei3PnGT0Cng6j0lgQl7k-LVsrqygEaxJMBK4dopTyUDKxa8ipSlPi0CBRiVTY-WyC5veF-j2hCKsJ2gIW0lhtCrX8gffahtkvJWI9bSum2JZWlCHIxAz1fsacPOM7pohtTICfWjyVnYEf5oInkC8f4IDs5TAOi9AbwomYAKlfR-9XniCfsOLSVLPeEMyGGMUIdvlEtBBeYIlX5SXNWcfTY0GLl4"/>
+<div class="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent"></div>
+<div class="absolute bottom-0 left-0 p-md w-full flex justify-between items-end">
+<div>
+<h3 class="font-h3 text-h3 text-white mb-xs">Amsterdam</h3>
+<p class="font-body-sm text-body-sm text-white/80">112 verified properties</p>
+</div>
+<div class="bg-white/20 backdrop-blur-md border border-white/30 rounded-full p-2 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity">
+<span class="material-symbols-outlined text-white text-[20px]">arrow_forward</span>
+</div>
+</div>
+</div>
+<div class="col-span-1 group relative rounded-xl overflow-hidden aspect-square border border-outline-variant cursor-pointer bg-surface-container-low flex flex-col items-center justify-center">
+<div class="bg-white rounded-full p-4 mb-4 border border-outline-variant shadow-sm group-hover:scale-110 transition-transform">
+<span class="material-symbols-outlined text-primary-container text-[32px]">explore</span>
+</div>
+<h3 class="font-h3 text-h3 text-on-surface mb-xs">Explore More</h3>
+<p class="font-body-sm text-body-sm text-secondary text-center px-4">View properties in 50+ other cities.</p>
+</div>
+</div>
+</section>
+</main>
+</body></html>

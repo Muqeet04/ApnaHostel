@@ -1,0 +1,452 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Owner Portal - Maintenance</title>
+<!-- Google Fonts -->
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;900&amp;display=swap" rel="stylesheet"/>
+<!-- Material Symbols -->
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Tailwind CSS -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<!-- Tailwind Configuration -->
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "on-tertiary-fixed-variant": "#733512",
+                    "inverse-primary": "#76d6d5",
+                    "on-tertiary": "#ffffff",
+                    "inverse-surface": "#2d3133",
+                    "outline": "#6e7979",
+                    "on-primary-fixed": "#002020",
+                    "surface-tint": "#006a6a",
+                    "on-tertiary-fixed": "#341100",
+                    "on-background": "#191c1e",
+                    "surface-variant": "#e0e3e5",
+                    "primary-container": "#008080",
+                    "surface-container-highest": "#e0e3e5",
+                    "secondary": "#515f74",
+                    "primary-fixed-dim": "#76d6d5",
+                    "primary": "#006565",
+                    "on-secondary": "#ffffff",
+                    "surface": "#f7f9fb",
+                    "secondary-fixed-dim": "#b9c7df",
+                    "background": "#f7f9fb",
+                    "on-surface-variant": "#3e4949",
+                    "on-secondary-fixed-variant": "#3a485b",
+                    "on-secondary-container": "#57657a",
+                    "primary-fixed": "#93f2f2",
+                    "surface-bright": "#f7f9fb",
+                    "on-primary-container": "#e3fffe",
+                    "error": "#ba1a1a",
+                    "on-surface": "#191c1e",
+                    "tertiary-container": "#a96039",
+                    "on-tertiary-container": "#fff9f7",
+                    "tertiary-fixed-dim": "#ffb692",
+                    "tertiary-fixed": "#ffdbcb",
+                    "surface-container-lowest": "#ffffff",
+                    "tertiary": "#8b4823",
+                    "secondary-fixed": "#d5e3fc",
+                    "on-error": "#ffffff",
+                    "surface-container-high": "#e6e8ea",
+                    "surface-container-low": "#f2f4f6",
+                    "on-secondary-fixed": "#0d1c2e",
+                    "on-primary-fixed-variant": "#004f4f",
+                    "outline-variant": "#bdc9c8",
+                    "on-error-container": "#93000a",
+                    "surface-container": "#eceef0",
+                    "surface-dim": "#d8dadc",
+                    "error-container": "#ffdad6",
+                    "secondary-container": "#d5e3fc",
+                    "on-primary": "#ffffff",
+                    "inverse-on-surface": "#eff1f3"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.125rem",
+                    "lg": "0.25rem",
+                    "xl": "0.5rem",
+                    "full": "0.75rem"
+            },
+            "spacing": {
+                    "xs": "4px",
+                    "sm": "12px",
+                    "md": "24px",
+                    "margin": "32px",
+                    "xl": "64px",
+                    "gutter": "24px",
+                    "lg": "40px",
+                    "base": "8px"
+            },
+            "fontFamily": {
+                    "label-md": ["Inter"],
+                    "h1": ["Inter"],
+                    "h3": ["Inter"],
+                    "label-sm": ["Inter"],
+                    "body-lg": ["Inter"],
+                    "body-md": ["Inter"],
+                    "h2": ["Inter"],
+                    "body-sm": ["Inter"]
+            },
+            "fontSize": {
+                    "label-md": ["14px", { "lineHeight": "20px", "letterSpacing": "0.05em", "fontWeight": "500" }],
+                    "h1": ["36px", { "lineHeight": "44px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+                    "h3": ["24px", { "lineHeight": "32px", "fontWeight": "600" }],
+                    "label-sm": ["12px", { "lineHeight": "16px", "fontWeight": "600" }],
+                    "body-lg": ["18px", { "lineHeight": "28px", "fontWeight": "400" }],
+                    "body-md": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
+                    "h2": ["30px", { "lineHeight": "38px", "letterSpacing": "-0.01em", "fontWeight": "600" }],
+                    "body-sm": ["14px", { "lineHeight": "20px", "fontWeight": "400" }]
+            }
+          }
+        }
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .icon-fill {
+            font-variation-settings: 'FILL' 1, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        
+        /* Custom scrollbar for data tables */
+        .table-scroll::-webkit-scrollbar {
+            height: 8px;
+            width: 8px;
+        }
+        .table-scroll::-webkit-scrollbar-track {
+            background: #f2f4f6; 
+        }
+        .table-scroll::-webkit-scrollbar-thumb {
+            background: #bdc9c8; 
+            border-radius: 4px;
+        }
+        .table-scroll::-webkit-scrollbar-thumb:hover {
+            background: #6e7979; 
+        }
+    </style>
+</head>
+<body class="bg-background text-on-background font-body-md text-body-md antialiased flex h-screen overflow-hidden">
+<!-- Shared Component: SideNavBar -->
+<aside class="w-72 h-screen border-r border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-900 font-inter text-sm antialiased fixed left-0 top-0 flex flex-col h-full z-40 hidden md:flex">
+<!-- Brand / Header -->
+<div class="p-6 border-b border-slate-200 dark:border-slate-800 flex items-center gap-3">
+<div class="h-10 w-10 rounded-full bg-primary-container flex items-center justify-center text-on-primary-container overflow-hidden shrink-0">
+<img alt="Owner Profile" class="h-full w-full object-cover" data-alt="A professional headshot of a middle-aged property manager with short gray hair, wearing a crisp light blue button-down shirt. The lighting is bright and even, casting soft shadows to emphasize a trustworthy and authoritative presence. The background is a plain, soft white studio setting that perfectly matches a modern corporate software interface." src="https://lh3.googleusercontent.com/aida-public/AB6AXuD-atx-3wVR6geLf0sZ-f9c4EyOzl3EkNJ6P6VJ2FppuzwJvUH-ClSRmq62veJU2ZBak9yuAH5dS7HfpJuEhjApv1c1tm_HFFPIPMgL7sHL1uao8zfjOgvFkH96iDEyw3hTDlz3xo7a1hL4c-EK7OzAIWAHUNzMKwcRYdNO0WmHZhiwWvm2ty2DVVFLKCPCoKRL7vnRS-TMrcgHlcLCJdPvzpWIKSqXsg2RprZltJsd7nhnpCL6ZbeK-UBKalqa2wSV3YR4dr1Mga6A"/>
+</div>
+<div class="flex flex-col">
+<span class="text-xl font-bold text-teal-800 dark:text-teal-200 truncate">Hostel Manager</span>
+<span class="text-xs text-slate-500 dark:text-slate-400">Administrator Portal</span>
+</div>
+</div>
+<!-- Navigation Tabs -->
+<nav class="flex-1 overflow-y-auto py-4 px-3 flex flex-col gap-1">
+<!-- Dashboard -->
+<a class="flex items-center gap-3 px-3 py-2 rounded-lg text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors duration-200 ease-in-out cursor-pointer active:opacity-80" href="#">
+<span class="material-symbols-outlined text-[20px]">dashboard</span>
+<span class="font-medium">Dashboard</span>
+</a>
+<!-- Properties -->
+<a class="flex items-center gap-3 px-3 py-2 rounded-lg text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors duration-200 ease-in-out cursor-pointer active:opacity-80" href="#">
+<span class="material-symbols-outlined text-[20px]">domain</span>
+<span class="font-medium">Properties</span>
+</a>
+<!-- Rooms -->
+<a class="flex items-center gap-3 px-3 py-2 rounded-lg text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors duration-200 ease-in-out cursor-pointer active:opacity-80" href="#">
+<span class="material-symbols-outlined text-[20px]">bed</span>
+<span class="font-medium">Rooms</span>
+</a>
+<!-- Applications -->
+<a class="flex items-center gap-3 px-3 py-2 rounded-lg text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors duration-200 ease-in-out cursor-pointer active:opacity-80" href="#">
+<span class="material-symbols-outlined text-[20px]">group_add</span>
+<span class="font-medium">Applications</span>
+</a>
+<!-- Maintenance (ACTIVE) -->
+<a class="flex items-center gap-3 px-3 py-2 rounded-lg bg-teal-50 dark:bg-teal-900/30 text-teal-700 dark:text-teal-300 font-semibold border-r-4 border-teal-600 transition-colors duration-200 ease-in-out cursor-pointer active:opacity-80 shadow-sm" href="#">
+<span class="material-symbols-outlined icon-fill text-[20px]">build</span>
+<span>Maintenance</span>
+</a>
+<!-- Reports -->
+<a class="flex items-center gap-3 px-3 py-2 rounded-lg text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors duration-200 ease-in-out cursor-pointer active:opacity-80" href="#">
+<span class="material-symbols-outlined text-[20px]">analytics</span>
+<span class="font-medium">Reports</span>
+</a>
+</nav>
+<!-- Bottom CTA -->
+<div class="p-4 border-t border-slate-200 dark:border-slate-800">
+<button class="w-full flex items-center justify-center gap-2 bg-primary text-on-primary py-2.5 rounded-lg font-label-md text-label-md hover:bg-on-primary-fixed-variant transition-colors shadow-sm">
+<span class="material-symbols-outlined text-[18px]">add</span>
+                Add Property
+            </button>
+</div>
+</aside>
+<!-- Main Content Area -->
+<div class="flex-1 flex flex-col md:ml-72 min-w-0 bg-background">
+<!-- Shared Component: TopNavBar -->
+<header class="bg-white dark:bg-slate-950 font-inter text-sm tracking-tight border-b border-slate-200 dark:border-slate-800 shadow-sm dark:shadow-none flex justify-between items-center px-8 h-16 w-full sticky top-0 z-30 shrink-0">
+<!-- Left: Brand (Mobile primarily, hidden on desktop if side nav takes it) -->
+<div class="flex items-center gap-2 md:hidden">
+<span class="text-2xl font-black text-teal-700 dark:text-teal-500">StayHostel</span>
+</div>
+<!-- Middle: Search / Links (Aligned left on desktop since brand is in sidenav) -->
+<div class="hidden md:flex items-center gap-6 flex-1">
+<div class="relative w-64">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-slate-400 text-[18px]">search</span>
+<input class="w-full pl-9 pr-3 py-1.5 bg-slate-50 border border-slate-200 rounded-md text-sm focus:outline-none focus:border-teal-600 focus:ring-1 focus:ring-teal-600 transition-all" placeholder="Search..." type="text"/>
+</div>
+<nav class="flex items-center gap-4">
+<a class="text-slate-500 dark:text-slate-400 hover:text-teal-600 dark:hover:text-teal-300 transition-all" href="#">Search</a>
+<a class="text-slate-500 dark:text-slate-400 hover:text-teal-600 dark:hover:text-teal-300 transition-all" href="#">Bookings</a>
+<a class="text-slate-500 dark:text-slate-400 hover:text-teal-600 dark:hover:text-teal-300 transition-all" href="#">Profile</a>
+<a class="text-slate-500 dark:text-slate-400 hover:text-teal-600 dark:hover:text-teal-300 transition-all" href="#">Help</a>
+</nav>
+</div>
+<!-- Right: Actions -->
+<div class="flex items-center gap-4">
+<button class="text-slate-500 hover:text-teal-600 transition-all relative">
+<span class="material-symbols-outlined">notifications</span>
+<span class="absolute top-0 right-0 h-2 w-2 rounded-full bg-error border border-white"></span>
+</button>
+<button class="text-slate-500 hover:text-teal-600 transition-all">
+<span class="material-symbols-outlined">account_circle</span>
+</button>
+<div class="h-6 w-px bg-slate-200 mx-1"></div>
+<button class="text-teal-600 dark:text-teal-400 font-medium hover:text-teal-800 transition-all active:scale-95 duration-150">Sign Out</button>
+</div>
+</header>
+<!-- Dashboard Canvas -->
+<main class="flex-1 overflow-y-auto p-gutter custom-scrollbar">
+<div class="max-w-[1440px] mx-auto flex flex-col gap-md">
+<!-- Page Header -->
+<div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+<div>
+<h1 class="font-h1 text-h1 text-on-surface">Maintenance Management</h1>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-1">Track, assign, and resolve property maintenance requests.</p>
+</div>
+<div class="flex gap-3">
+<button class="flex items-center gap-2 px-4 py-2 bg-surface-container-lowest border border-outline rounded-lg text-on-surface font-label-md text-label-md hover:bg-surface-container-low transition-colors shadow-sm">
+<span class="material-symbols-outlined text-[18px]">filter_list</span>
+                            Filter
+                        </button>
+<button class="flex items-center gap-2 px-4 py-2 bg-primary text-on-primary border border-primary rounded-lg font-label-md text-label-md hover:bg-on-primary-fixed-variant transition-colors shadow-sm">
+<span class="material-symbols-outlined text-[18px]">add</span>
+                            New Ticket
+                        </button>
+</div>
+</div>
+<!-- Bento Grid Summary Stats -->
+<div class="grid grid-cols-1 md:grid-cols-3 gap-gutter">
+<!-- Stat Card 1: Critical -->
+<div class="bg-surface-container-lowest border border-outline-variant p-md rounded-xl shadow-[0_4px_20px_rgba(0,0,0,0.02)] flex flex-col justify-between relative overflow-hidden">
+<div class="absolute top-0 right-0 w-24 h-24 bg-error-container/20 rounded-bl-full -mr-4 -mt-4 z-0"></div>
+<div class="relative z-10 flex justify-between items-start mb-4">
+<span class="font-label-md text-label-md text-on-surface-variant">High Priority Open</span>
+<span class="material-symbols-outlined text-error bg-error-container/30 p-1.5 rounded-md">warning</span>
+</div>
+<div class="relative z-10 flex items-baseline gap-2">
+<span class="font-h1 text-[40px] leading-none font-bold text-error">12</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant">tickets requires attention</span>
+</div>
+</div>
+<!-- Stat Card 2: In Progress -->
+<div class="bg-surface-container-lowest border border-outline-variant p-md rounded-xl shadow-[0_4px_20px_rgba(0,0,0,0.02)] flex flex-col justify-between">
+<div class="flex justify-between items-start mb-4">
+<span class="font-label-md text-label-md text-on-surface-variant">Currently In-Progress</span>
+<span class="material-symbols-outlined text-primary bg-primary-container/10 p-1.5 rounded-md">engineering</span>
+</div>
+<div class="flex items-baseline gap-2">
+<span class="font-h1 text-[40px] leading-none font-bold text-on-surface">34</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant text-primary font-medium flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px]">arrow_upward</span> 12% vs last week
+                            </span>
+</div>
+</div>
+<!-- Stat Card 3: Resolved -->
+<div class="bg-surface-container-lowest border border-outline-variant p-md rounded-xl shadow-[0_4px_20px_rgba(0,0,0,0.02)] flex flex-col justify-between">
+<div class="flex justify-between items-start mb-4">
+<span class="font-label-md text-label-md text-on-surface-variant">Resolved (7 Days)</span>
+<span class="material-symbols-outlined text-secondary bg-secondary-container/30 p-1.5 rounded-md">check_circle</span>
+</div>
+<div class="flex items-baseline gap-2">
+<span class="font-h1 text-[40px] leading-none font-bold text-on-surface">128</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant">tickets closed</span>
+</div>
+</div>
+</div>
+<!-- Main Data Table Module -->
+<div class="bg-surface-container-lowest border border-outline-variant rounded-xl shadow-[0_4px_20px_rgba(0,0,0,0.02)] flex flex-col overflow-hidden">
+<!-- Table Toolbar -->
+<div class="px-md py-4 border-b border-outline-variant flex justify-between items-center bg-surface-container-lowest">
+<h3 class="font-h3 text-[18px] text-on-surface font-semibold">Active Tickets</h3>
+<div class="flex gap-2">
+<div class="relative">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-outline text-[18px]">search</span>
+<input class="pl-9 pr-3 py-1.5 border border-outline-variant rounded-md text-sm focus:border-primary focus:ring-1 focus:ring-primary w-48 bg-surface text-on-surface placeholder:text-outline" placeholder="Search ID or Room..." type="text"/>
+</div>
+</div>
+</div>
+<!-- Table Container -->
+<div class="overflow-x-auto table-scroll">
+<table class="w-full text-left border-collapse min-w-[800px]">
+<!-- Sticky Header -->
+<thead class="bg-surface font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider sticky top-0 z-10 shadow-[0_1px_0_rgba(110,121,121,0.2)]">
+<tr>
+<th class="px-[12px] py-4 font-semibold w-24">Ticket ID</th>
+<th class="px-[12px] py-4 font-semibold w-32">Room / Area</th>
+<th class="px-[12px] py-4 font-semibold">Issue Description</th>
+<th class="px-[12px] py-4 font-semibold w-32 text-center">Priority</th>
+<th class="px-[12px] py-4 font-semibold w-32 text-center">Status</th>
+<th class="px-[12px] py-4 font-semibold w-16 text-right">Action</th>
+</tr>
+</thead>
+<tbody class="font-body-sm text-body-sm text-on-surface">
+<!-- Row 1 (High, Open) -->
+<tr class="bg-surface-container-lowest border-b border-surface-variant hover:bg-surface-container-low transition-colors group">
+<td class="px-[12px] py-3.5 font-medium text-primary">#TK-4092</td>
+<td class="px-[12px] py-3.5 text-on-surface-variant">Dorm A - 104</td>
+<td class="px-[12px] py-3.5">
+<p class="truncate max-w-[300px] font-medium">Major water leak from ceiling</p>
+<p class="text-xs text-outline mt-0.5">Reported 2 hrs ago by J. Doe</p>
+</td>
+<td class="px-[12px] py-3.5 text-center">
+<span class="inline-flex items-center px-2.5 py-0.5 rounded-md bg-error-container/20 text-error border border-error/30 font-label-sm text-[11px] uppercase tracking-wide font-bold">
+                                            High
+                                        </span>
+</td>
+<td class="px-[12px] py-3.5 text-center">
+<span class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-surface-container-highest text-on-surface border border-outline font-label-sm text-[11px] uppercase tracking-wide">
+                                            Open
+                                        </span>
+</td>
+<td class="px-[12px] py-3.5 text-right">
+<button class="text-outline hover:text-primary transition-colors">
+<span class="material-symbols-outlined text-[20px]">more_vert</span>
+</button>
+</td>
+</tr>
+<!-- Row 2 (Med, In-Progress) -->
+<tr class="bg-surface border-b border-surface-variant hover:bg-surface-container-low transition-colors group">
+<td class="px-[12px] py-3.5 font-medium text-primary">#TK-4088</td>
+<td class="px-[12px] py-3.5 text-on-surface-variant">Kitchen (Main)</td>
+<td class="px-[12px] py-3.5">
+<p class="truncate max-w-[300px] font-medium">Stove burner #3 not igniting</p>
+<p class="text-xs text-outline mt-0.5">Assigned to: Maintenance Team Alpha</p>
+</td>
+<td class="px-[12px] py-3.5 text-center">
+<span class="inline-flex items-center px-2.5 py-0.5 rounded-md bg-tertiary-container/20 text-tertiary border border-tertiary/30 font-label-sm text-[11px] uppercase tracking-wide font-bold">
+                                            Med
+                                        </span>
+</td>
+<td class="px-[12px] py-3.5 text-center">
+<span class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-primary-container/10 text-primary border border-primary/30 font-label-sm text-[11px] uppercase tracking-wide">
+                                            In-Progress
+                                        </span>
+</td>
+<td class="px-[12px] py-3.5 text-right">
+<button class="text-outline hover:text-primary transition-colors">
+<span class="material-symbols-outlined text-[20px]">more_vert</span>
+</button>
+</td>
+</tr>
+<!-- Row 3 (Low, Open) -->
+<tr class="bg-surface-container-lowest border-b border-surface-variant hover:bg-surface-container-low transition-colors group">
+<td class="px-[12px] py-3.5 font-medium text-primary">#TK-4085</td>
+<td class="px-[12px] py-3.5 text-on-surface-variant">Private - 201</td>
+<td class="px-[12px] py-3.5">
+<p class="truncate max-w-[300px] font-medium">Window blind mechanism jammed</p>
+<p class="text-xs text-outline mt-0.5">Reported yesterday by S. Smith</p>
+</td>
+<td class="px-[12px] py-3.5 text-center">
+<span class="inline-flex items-center px-2.5 py-0.5 rounded-md bg-secondary-container/30 text-secondary border border-secondary/30 font-label-sm text-[11px] uppercase tracking-wide font-bold">
+                                            Low
+                                        </span>
+</td>
+<td class="px-[12px] py-3.5 text-center">
+<span class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-surface-container-highest text-on-surface border border-outline font-label-sm text-[11px] uppercase tracking-wide">
+                                            Open
+                                        </span>
+</td>
+<td class="px-[12px] py-3.5 text-right">
+<button class="text-outline hover:text-primary transition-colors">
+<span class="material-symbols-outlined text-[20px]">more_vert</span>
+</button>
+</td>
+</tr>
+<!-- Row 4 (High, In-Progress) -->
+<tr class="bg-surface border-b border-surface-variant hover:bg-surface-container-low transition-colors group">
+<td class="px-[12px] py-3.5 font-medium text-primary">#TK-4082</td>
+<td class="px-[12px] py-3.5 text-on-surface-variant">Lobby Bathrooms</td>
+<td class="px-[12px] py-3.5">
+<p class="truncate max-w-[300px] font-medium">Toilet overflowing continuously</p>
+<p class="text-xs text-outline mt-0.5">Assigned to: External Plumber (ETA 1hr)</p>
+</td>
+<td class="px-[12px] py-3.5 text-center">
+<span class="inline-flex items-center px-2.5 py-0.5 rounded-md bg-error-container/20 text-error border border-error/30 font-label-sm text-[11px] uppercase tracking-wide font-bold">
+                                            High
+                                        </span>
+</td>
+<td class="px-[12px] py-3.5 text-center">
+<span class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-primary-container/10 text-primary border border-primary/30 font-label-sm text-[11px] uppercase tracking-wide">
+                                            In-Progress
+                                        </span>
+</td>
+<td class="px-[12px] py-3.5 text-right">
+<button class="text-outline hover:text-primary transition-colors">
+<span class="material-symbols-outlined text-[20px]">more_vert</span>
+</button>
+</td>
+</tr>
+<!-- Row 5 (Low, Resolved - dimmed visual) -->
+<tr class="bg-surface-container-lowest border-b border-surface-variant hover:bg-surface-container-low transition-colors group opacity-70">
+<td class="px-[12px] py-3.5 font-medium text-outline">#TK-4079</td>
+<td class="px-[12px] py-3.5 text-outline">Dorm B - 110</td>
+<td class="px-[12px] py-3.5">
+<p class="truncate max-w-[300px] font-medium text-outline line-through decoration-outline/50">Replace squeaky bed hinge</p>
+<p class="text-xs text-outline mt-0.5">Resolved today at 09:30 AM</p>
+</td>
+<td class="px-[12px] py-3.5 text-center">
+<span class="inline-flex items-center px-2.5 py-0.5 rounded-md bg-surface-dim text-outline border border-outline/30 font-label-sm text-[11px] uppercase tracking-wide font-bold">
+                                            Low
+                                        </span>
+</td>
+<td class="px-[12px] py-3.5 text-center">
+<span class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-secondary/10 text-secondary border border-secondary/30 font-label-sm text-[11px] uppercase tracking-wide">
+                                            Resolved
+                                        </span>
+</td>
+<td class="px-[12px] py-3.5 text-right">
+<button class="text-outline hover:text-primary transition-colors">
+<span class="material-symbols-outlined text-[20px]">visibility</span>
+</button>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<!-- Table Pagination Footer -->
+<div class="px-md py-3 border-t border-outline-variant bg-surface flex items-center justify-between">
+<span class="font-body-sm text-body-sm text-outline">Showing 1-5 of 124 tickets</span>
+<div class="flex gap-1">
+<button class="p-1 rounded text-outline hover:bg-surface-variant transition-colors disabled:opacity-50" disabled="">
+<span class="material-symbols-outlined text-[20px]">chevron_left</span>
+</button>
+<button class="w-8 h-8 rounded bg-primary text-on-primary font-label-sm text-label-sm flex items-center justify-center">1</button>
+<button class="w-8 h-8 rounded text-on-surface hover:bg-surface-variant font-label-sm text-label-sm flex items-center justify-center transition-colors">2</button>
+<button class="w-8 h-8 rounded text-on-surface hover:bg-surface-variant font-label-sm text-label-sm flex items-center justify-center transition-colors">3</button>
+<button class="p-1 rounded text-on-surface hover:bg-surface-variant transition-colors">
+<span class="material-symbols-outlined text-[20px]">chevron_right</span>
+</button>
+</div>
+</div>
+</div>
+</div>
+</main>
+</div>
+</body></html>

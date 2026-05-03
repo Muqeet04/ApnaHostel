@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Tenant Portal - Professional Profile</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "on-tertiary-fixed-variant": "#733512",
+                        "inverse-primary": "#76d6d5",
+                        "on-tertiary": "#ffffff",
+                        "inverse-surface": "#2d3133",
+                        "outline": "#6e7979",
+                        "on-primary-fixed": "#002020",
+                        "surface-tint": "#006a6a",
+                        "on-tertiary-fixed": "#341100",
+                        "on-background": "#191c1e",
+                        "surface-variant": "#e0e3e5",
+                        "primary-container": "#008080",
+                        "surface-container-highest": "#e0e3e5",
+                        "secondary": "#515f74",
+                        "primary-fixed-dim": "#76d6d5",
+                        "primary": "#006565",
+                        "on-secondary": "#ffffff",
+                        "surface": "#f7f9fb",
+                        "secondary-fixed-dim": "#b9c7df",
+                        "background": "#f7f9fb",
+                        "on-surface-variant": "#3e4949",
+                        "on-secondary-fixed-variant": "#3a485b",
+                        "on-secondary-container": "#57657a",
+                        "primary-fixed": "#93f2f2",
+                        "surface-bright": "#f7f9fb",
+                        "on-primary-container": "#e3fffe",
+                        "error": "#ba1a1a",
+                        "on-surface": "#191c1e",
+                        "tertiary-container": "#a96039",
+                        "on-tertiary-container": "#fff9f7",
+                        "tertiary-fixed-dim": "#ffb692",
+                        "tertiary-fixed": "#ffdbcb",
+                        "surface-container-lowest": "#ffffff",
+                        "tertiary": "#8b4823",
+                        "secondary-fixed": "#d5e3fc",
+                        "on-error": "#ffffff",
+                        "surface-container-high": "#e6e8ea",
+                        "surface-container-low": "#f2f4f6",
+                        "on-secondary-fixed": "#0d1c2e",
+                        "on-primary-fixed-variant": "#004f4f",
+                        "outline-variant": "#bdc9c8",
+                        "on-error-container": "#93000a",
+                        "surface-container": "#eceef0",
+                        "surface-dim": "#d8dadc",
+                        "error-container": "#ffdad6",
+                        "secondary-container": "#d5e3fc",
+                        "on-primary": "#ffffff",
+                        "inverse-on-surface": "#eff1f3"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.125rem",
+                        "lg": "0.25rem",
+                        "xl": "0.5rem",
+                        "full": "0.75rem"
+                    },
+                    "spacing": {
+                        "xs": "4px",
+                        "sm": "12px",
+                        "md": "24px",
+                        "margin": "32px",
+                        "xl": "64px",
+                        "gutter": "24px",
+                        "lg": "40px",
+                        "base": "8px"
+                    },
+                    "fontFamily": {
+                        "label-md": ["Inter"],
+                        "h1": ["Inter"],
+                        "h3": ["Inter"],
+                        "label-sm": ["Inter"],
+                        "body-lg": ["Inter"],
+                        "body-md": ["Inter"],
+                        "h2": ["Inter"],
+                        "body-sm": ["Inter"]
+                    },
+                    "fontSize": {
+                        "label-md": ["14px", { "lineHeight": "20px", "letterSpacing": "0.05em", "fontWeight": "500" }],
+                        "h1": ["36px", { "lineHeight": "44px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+                        "h3": ["24px", { "lineHeight": "32px", "fontWeight": "600" }],
+                        "label-sm": ["12px", { "lineHeight": "16px", "fontWeight": "600" }],
+                        "body-lg": ["18px", { "lineHeight": "28px", "fontWeight": "400" }],
+                        "body-md": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
+                        "h2": ["30px", { "lineHeight": "38px", "letterSpacing": "-0.01em", "fontWeight": "600" }],
+                        "body-sm": ["14px", { "lineHeight": "20px", "fontWeight": "400" }]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+    </style>
+</head>
+<body class="bg-slate-900 text-slate-100 font-body-md antialiased min-h-screen flex flex-col">
+<!-- TopNavBar -->
+<nav class="bg-slate-950 text-teal-400 font-inter text-sm tracking-tight docked full-width top-0 border-b border-b border-slate-800 shadow-none hover:text-teal-300 transition-all active:scale-95 duration-150 flex justify-between items-center px-8 h-16 w-full max-w-7xl mx-auto z-50">
+<div class="flex items-center gap-md">
+<span class="text-2xl font-black text-teal-500">StayHostel</span>
+<div class="hidden md:flex gap-sm">
+<a class="text-slate-400 hover:text-teal-600 px-3 py-2 rounded-md" href="#">Search</a>
+<a class="text-slate-400 hover:text-teal-600 px-3 py-2 rounded-md" href="#">Bookings</a>
+<a class="text-teal-400 border-b-2 border-teal-700 pb-2 px-3 py-2 rounded-md font-semibold" href="#">Profile</a>
+<a class="text-slate-400 hover:text-teal-600 px-3 py-2 rounded-md" href="#">Help</a>
+</div>
+</div>
+<div class="flex items-center gap-md">
+<div class="hidden md:flex items-center bg-slate-900 border border-slate-800 rounded px-3 py-1.5">
+<span class="material-symbols-outlined text-slate-400 mr-2 text-sm">search</span>
+<input class="bg-transparent border-none text-slate-200 placeholder-slate-500 text-sm focus:ring-0 w-48" placeholder="Search..." type="text"/>
+</div>
+<div class="flex items-center gap-sm">
+<button class="text-slate-400 hover:text-teal-400"><span class="material-symbols-outlined">notifications</span></button>
+<button class="text-slate-400 hover:text-teal-400"><span class="material-symbols-outlined">account_circle</span></button>
+<button class="bg-teal-700 hover:bg-teal-600 text-white px-4 py-2 rounded-DEFAULT text-sm font-medium transition-colors">Sign Out</button>
+</div>
+</div>
+</nav>
+<main class="flex-1 max-w-7xl w-full mx-auto p-md md:p-lg grid grid-cols-1 lg:grid-cols-12 gap-md md:gap-gutter">
+<!-- Left Column: Profile Summary & Actions -->
+<div class="lg:col-span-4 flex flex-col gap-md">
+<div class="bg-slate-800 rounded-lg border border-slate-700 p-md flex flex-col items-center text-center">
+<div class="w-32 h-32 rounded-full overflow-hidden mb-sm border-4 border-slate-700 bg-slate-700">
+<img alt="Tenant Avatar" class="w-full h-full object-cover" data-alt="A high-quality, professional headshot of a modern corporate professional in a softly lit, modern office environment. The lighting is moody and sophisticated, highlighting the subject's features against a dark, minimalist background. The color palette features deep slate grays and subtle cool tones, aligning with a premium corporate aesthetic. The subject exudes confidence and reliability." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDnMd3Z3VYEQGDrgg7AJh1TIp5eYvYl-sWGTn32FHDNkxUUaGq8jKItO_P_ZprM54SqDqFeI5JkX3FJcmsMEikL0LCGSMxpXH6ynFI3kBDEqBdmUUDxhx38lZOASxjB9SgbdpcBmmwKGOuQ5u_za5eqmigjcZ8eBjbDXUMuRaS5qaK4CDR0K8-3AEUHNmHcIzafP29QD2gByB5AzI3mGXWdbBJvFyNPhuedpSxlKyh0_BoZtBzI6j4I0MkFwfpMof1H4vHh-mJBuDSK"/>
+</div>
+<h1 class="font-h2 text-h2 text-slate-100 mb-xs">Alexander Chen</h1>
+<p class="font-body-md text-body-md text-slate-400 mb-md">Senior Data Engineer at TechFlow</p>
+<div class="w-full border-t border-slate-700 pt-md mb-md">
+<div class="flex justify-between items-center mb-xs">
+<span class="text-slate-400 text-sm">Profile Completion</span>
+<span class="text-teal-400 font-semibold text-sm">85%</span>
+</div>
+<div class="w-full bg-slate-700 rounded-full h-2">
+<div class="bg-teal-500 h-2 rounded-full" style="width: 85%"></div>
+</div>
+</div>
+<button class="w-full bg-slate-700 hover:bg-slate-600 text-slate-200 border border-slate-600 py-2 px-4 rounded-DEFAULT transition-colors font-medium text-sm flex items-center justify-center gap-2 mb-sm">
+<span class="material-symbols-outlined text-sm">edit</span> Edit Profile
+                </button>
+<a class="w-full bg-blue-900/30 hover:bg-blue-900/50 text-blue-400 border border-blue-800 py-2 px-4 rounded-DEFAULT transition-colors font-medium text-sm flex items-center justify-center gap-2" href="#">
+<span class="material-symbols-outlined text-sm">link</span> Connect LinkedIn
+                </a>
+</div>
+<div class="bg-slate-800 rounded-lg border border-slate-700 p-md">
+<h3 class="font-h3 text-h3 text-slate-100 mb-sm pb-xs border-b border-slate-700">Verification Status</h3>
+<ul class="space-y-sm">
+<li class="flex items-center gap-3">
+<div class="w-8 h-8 rounded-full bg-teal-900/30 flex items-center justify-center border border-teal-800">
+<span class="material-symbols-outlined text-teal-400 text-sm">check_circle</span>
+</div>
+<span class="text-slate-300 text-sm">Email Verified</span>
+</li>
+<li class="flex items-center gap-3">
+<div class="w-8 h-8 rounded-full bg-teal-900/30 flex items-center justify-center border border-teal-800">
+<span class="material-symbols-outlined text-teal-400 text-sm">check_circle</span>
+</div>
+<span class="text-slate-300 text-sm">Phone Verified</span>
+</li>
+<li class="flex items-center gap-3">
+<div class="w-8 h-8 rounded-full bg-slate-700 flex items-center justify-center border border-slate-600">
+<span class="material-symbols-outlined text-slate-400 text-sm">pending</span>
+</div>
+<span class="text-slate-400 text-sm">Employment Verification Pending</span>
+</li>
+</ul>
+</div>
+</div>
+<!-- Right Column: Detailed Info -->
+<div class="lg:col-span-8 flex flex-col gap-md">
+<!-- Professional Details -->
+<div class="bg-slate-800 rounded-lg border border-slate-700 p-md">
+<div class="flex items-center gap-3 mb-md pb-sm border-b border-slate-700">
+<span class="material-symbols-outlined text-teal-500">work</span>
+<h2 class="font-h3 text-h3 text-slate-100">Professional Details</h2>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-md">
+<div>
+<label class="block font-label-sm text-label-sm text-slate-400 mb-xs uppercase tracking-wider">Current Employer</label>
+<p class="font-body-md text-body-md text-slate-200 bg-slate-900/50 p-3 rounded border border-slate-700">TechFlow Inc.</p>
+</div>
+<div>
+<label class="block font-label-sm text-label-sm text-slate-400 mb-xs uppercase tracking-wider">Job Title</label>
+<p class="font-body-md text-body-md text-slate-200 bg-slate-900/50 p-3 rounded border border-slate-700">Senior Data Engineer</p>
+</div>
+<div>
+<label class="block font-label-sm text-label-sm text-slate-400 mb-xs uppercase tracking-wider">Industry</label>
+<p class="font-body-md text-body-md text-slate-200 bg-slate-900/50 p-3 rounded border border-slate-700">Technology / Software</p>
+</div>
+<div>
+<label class="block font-label-sm text-label-sm text-slate-400 mb-xs uppercase tracking-wider">Annual Income Range</label>
+<p class="font-body-md text-body-md text-slate-200 bg-slate-900/50 p-3 rounded border border-slate-700">$100k - $150k</p>
+</div>
+<div class="md:col-span-2">
+<label class="block font-label-sm text-label-sm text-slate-400 mb-xs uppercase tracking-wider">Work Arrangement</label>
+<div class="flex gap-2">
+<span class="px-3 py-1 bg-slate-700 text-slate-300 text-sm rounded-full border border-slate-600">Hybrid (3 days in-office)</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Housing Preferences -->
+<div class="bg-slate-800 rounded-lg border border-slate-700 p-md">
+<div class="flex items-center gap-3 mb-md pb-sm border-b border-slate-700">
+<span class="material-symbols-outlined text-teal-500">home_work</span>
+<h2 class="font-h3 text-h3 text-slate-100">Housing Preferences</h2>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-md">
+<div>
+<label class="block font-label-sm text-label-sm text-slate-400 mb-xs uppercase tracking-wider">Desired Move-in Date</label>
+<p class="font-body-md text-body-md text-slate-200 bg-slate-900/50 p-3 rounded border border-slate-700">October 15, 2023</p>
+</div>
+<div>
+<label class="block font-label-sm text-label-sm text-slate-400 mb-xs uppercase tracking-wider">Lease Duration</label>
+<p class="font-body-md text-body-md text-slate-200 bg-slate-900/50 p-3 rounded border border-slate-700">12 Months</p>
+</div>
+</div>
+<div class="mt-md">
+<label class="block font-label-sm text-label-sm text-slate-400 mb-sm uppercase tracking-wider">Must-Have Amenities</label>
+<div class="flex flex-wrap gap-2">
+<span class="flex items-center gap-1 px-3 py-1.5 bg-teal-900/20 text-teal-300 text-sm rounded border border-teal-800/50"><span class="material-symbols-outlined text-[16px]">wifi</span> High-Speed Internet</span>
+<span class="flex items-center gap-1 px-3 py-1.5 bg-teal-900/20 text-teal-300 text-sm rounded border border-teal-800/50"><span class="material-symbols-outlined text-[16px]">desk</span> Dedicated Workspace</span>
+<span class="flex items-center gap-1 px-3 py-1.5 bg-teal-900/20 text-teal-300 text-sm rounded border border-teal-800/50"><span class="material-symbols-outlined text-[16px]">directions_car</span> Parking Spot</span>
+<span class="flex items-center gap-1 px-3 py-1.5 bg-slate-700 text-slate-300 text-sm rounded border border-slate-600"><span class="material-symbols-outlined text-[16px]">fitness_center</span> Gym Access</span>
+</div>
+</div>
+</div>
+</div>
+</main>
+</body></html>

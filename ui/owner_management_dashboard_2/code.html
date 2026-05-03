@@ -1,0 +1,445 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>HostelPro - Owner Dashboard</title>
+<!-- Material Symbols -->
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Google Fonts -->
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Tailwind CSS -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<!-- Tailwind Config -->
+<script id="tailwind-config">
+  tailwind.config = {
+    darkMode: "class",
+    theme: {
+      extend: {
+        "colors": {
+                "on-tertiary-fixed-variant": "#733512",
+                "inverse-primary": "#76d6d5",
+                "on-tertiary": "#ffffff",
+                "inverse-surface": "#2d3133",
+                "outline": "#6e7979",
+                "on-primary-fixed": "#002020",
+                "surface-tint": "#006a6a",
+                "on-tertiary-fixed": "#341100",
+                "on-background": "#191c1e",
+                "surface-variant": "#e0e3e5",
+                "primary-container": "#008080",
+                "surface-container-highest": "#e0e3e5",
+                "secondary": "#515f74",
+                "primary-fixed-dim": "#76d6d5",
+                "primary": "#006565",
+                "on-secondary": "#ffffff",
+                "surface": "#f7f9fb",
+                "secondary-fixed-dim": "#b9c7df",
+                "background": "#f7f9fb",
+                "on-surface-variant": "#3e4949",
+                "on-secondary-fixed-variant": "#3a485b",
+                "on-secondary-container": "#57657a",
+                "primary-fixed": "#93f2f2",
+                "surface-bright": "#f7f9fb",
+                "on-primary-container": "#e3fffe",
+                "error": "#ba1a1a",
+                "on-surface": "#191c1e",
+                "tertiary-container": "#a96039",
+                "on-tertiary-container": "#fff9f7",
+                "tertiary-fixed-dim": "#ffb692",
+                "tertiary-fixed": "#ffdbcb",
+                "surface-container-lowest": "#ffffff",
+                "tertiary": "#8b4823",
+                "secondary-fixed": "#d5e3fc",
+                "on-error": "#ffffff",
+                "surface-container-high": "#e6e8ea",
+                "surface-container-low": "#f2f4f6",
+                "on-secondary-fixed": "#0d1c2e",
+                "on-primary-fixed-variant": "#004f4f",
+                "outline-variant": "#bdc9c8",
+                "on-error-container": "#93000a",
+                "surface-container": "#eceef0",
+                "surface-dim": "#d8dadc",
+                "error-container": "#ffdad6",
+                "secondary-container": "#d5e3fc",
+                "on-primary": "#ffffff",
+                "inverse-on-surface": "#eff1f3"
+        },
+        "borderRadius": {
+                "DEFAULT": "0.125rem",
+                "lg": "0.25rem",
+                "xl": "0.5rem",
+                "full": "0.75rem"
+        },
+        "spacing": {
+                "xs": "4px",
+                "sm": "12px",
+                "md": "24px",
+                "margin": "32px",
+                "xl": "64px",
+                "gutter": "24px",
+                "lg": "40px",
+                "base": "8px"
+        },
+        "fontFamily": {
+                "label-md": [
+                        "Inter"
+                ],
+                "h1": [
+                        "Inter"
+                ],
+                "h3": [
+                        "Inter"
+                ],
+                "label-sm": [
+                        "Inter"
+                ],
+                "body-lg": [
+                        "Inter"
+                ],
+                "body-md": [
+                        "Inter"
+                ],
+                "h2": [
+                        "Inter"
+                ],
+                "body-sm": [
+                        "Inter"
+                ]
+        },
+        "fontSize": {
+                "label-md": [
+                        "14px",
+                        {
+                                "lineHeight": "20px",
+                                "letterSpacing": "0.05em",
+                                "fontWeight": "500"
+                        }
+                ],
+                "h1": [
+                        "36px",
+                        {
+                                "lineHeight": "44px",
+                                "letterSpacing": "-0.02em",
+                                "fontWeight": "700"
+                        }
+                ],
+                "h3": [
+                        "24px",
+                        {
+                                "lineHeight": "32px",
+                                "fontWeight": "600"
+                        }
+                ],
+                "label-sm": [
+                        "12px",
+                        {
+                                "lineHeight": "16px",
+                                "fontWeight": "600"
+                        }
+                ],
+                "body-lg": [
+                        "18px",
+                        {
+                                "lineHeight": "28px",
+                                "fontWeight": "400"
+                        }
+                ],
+                "body-md": [
+                        "16px",
+                        {
+                                "lineHeight": "24px",
+                                "fontWeight": "400"
+                        }
+                ],
+                "h2": [
+                        "30px",
+                        {
+                                "lineHeight": "38px",
+                                "letterSpacing": "-0.01em",
+                                "fontWeight": "600"
+                        }
+                ],
+                "body-sm": [
+                        "14px",
+                        {
+                                "lineHeight": "20px",
+                                "fontWeight": "400"
+                        }
+                ]
+        }
+},
+    },
+  }
+</script>
+</head>
+<body class="bg-background dark:bg-slate-900 font-body-md text-body-md text-on-background dark:text-slate-200 antialiased flex h-screen overflow-hidden">
+<!-- SideNavBar Shared Component -->
+<aside class="bg-slate-50 dark:bg-slate-950 fixed left-0 top-0 h-full w-[280px] border-r border-slate-200 dark:border-slate-800 hidden lg:flex flex-col h-full py-6 space-y-2 z-40">
+<!-- Header -->
+<div class="px-6 mb-8 flex items-center gap-3">
+<div class="w-10 h-10 rounded-lg bg-primary flex items-center justify-center overflow-hidden shrink-0">
+<img alt="HostelPro Management" class="w-full h-full object-cover opacity-80 mix-blend-luminosity" data-alt="A macro, high-contrast photograph of a pristine, modern architectural model building against a clean slate background. The lighting is studio-quality soft white, emphasizing structural precision and professional property management. The color palette relies on crisp whites, deep slate shadows, and subtle teal reflections, projecting absolute reliability and corporate modernism." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCD8s4bWsR5_BAl6t16_H7YR32waDIo9uPBTiiTI1EWI_u3DPduEngYFUtbZX5MkktHqJdNrq2oHyQgBUK7cOwecjykBqPtAUzYMvlCghsCsqECPShZj7VXLLcPVrlgkQb3u1BCh0J61LVh472asy7-QCoWvsCq3VdgiC6oQpSsZsr6dHayiEE9nQPMTTYAfHQkT8KeH4CJa-fYY1F97YrlhgIe0L-k4EmSyg7onOlBZ1YXSwKKvoTPz0wryglWYdIfwyN7gy5F4eYH"/>
+</div>
+<div class="flex flex-col">
+<span class="text-lg font-bold text-teal-700 dark:text-teal-300 font-h3 text-[18px] leading-tight">HostelPro</span>
+<span class="font-label-sm text-label-sm text-secondary dark:text-slate-400 uppercase tracking-wider">Owner Portal</span>
+</div>
+</div>
+<!-- Navigation Tabs -->
+<nav class="flex-1 flex flex-col gap-1 px-3">
+<!-- Active Tab: Overview -->
+<a class="bg-teal-50 dark:bg-teal-900/30 text-teal-700 dark:text-teal-300 border-r-4 border-teal-600 flex items-center px-4 py-3 rounded-l-lg hover:border-slate-400 dark:hover:border-slate-600 transition-all scale-98 active:scale-95 transition-transform" href="#">
+<span class="material-symbols-outlined mr-3" style="font-variation-settings: 'FILL' 1;">dashboard</span>
+<span class="font-label-md text-label-md">Overview</span>
+</a>
+<a class="text-slate-600 dark:text-slate-400 flex items-center px-4 py-3 hover:bg-slate-100 dark:hover:bg-slate-800 rounded-lg hover:border-slate-400 dark:hover:border-slate-600 transition-all scale-98 active:scale-95 transition-transform" href="#">
+<span class="material-symbols-outlined mr-3">domain</span>
+<span class="font-label-md text-label-md">Properties</span>
+</a>
+<a class="text-slate-600 dark:text-slate-400 flex items-center px-4 py-3 hover:bg-slate-100 dark:hover:bg-slate-800 rounded-lg hover:border-slate-400 dark:hover:border-slate-600 transition-all scale-98 active:scale-95 transition-transform" href="#">
+<span class="material-symbols-outlined mr-3">bed</span>
+<span class="font-label-md text-label-md">Rooms</span>
+</a>
+<a class="text-slate-600 dark:text-slate-400 flex items-center px-4 py-3 hover:bg-slate-100 dark:hover:bg-slate-800 rounded-lg hover:border-slate-400 dark:hover:border-slate-600 transition-all scale-98 active:scale-95 transition-transform" href="#">
+<span class="material-symbols-outlined mr-3">description</span>
+<span class="font-label-md text-label-md">Applications</span>
+</a>
+<a class="text-slate-600 dark:text-slate-400 flex items-center px-4 py-3 hover:bg-slate-100 dark:hover:bg-slate-800 rounded-lg hover:border-slate-400 dark:hover:border-slate-600 transition-all scale-98 active:scale-95 transition-transform" href="#">
+<span class="material-symbols-outlined mr-3">build</span>
+<span class="font-label-md text-label-md">Maintenance</span>
+</a>
+<a class="text-slate-600 dark:text-slate-400 flex items-center px-4 py-3 hover:bg-slate-100 dark:hover:bg-slate-800 rounded-lg hover:border-slate-400 dark:hover:border-slate-600 transition-all scale-98 active:scale-95 transition-transform" href="#">
+<span class="material-symbols-outlined mr-3">analytics</span>
+<span class="font-label-md text-label-md">Reports</span>
+</a>
+</nav>
+<!-- CTA Action -->
+<div class="px-6 py-4">
+<button class="w-full bg-teal-600 text-white font-label-md text-label-md py-3 rounded-lg flex items-center justify-center gap-2 hover:bg-teal-700 transition-colors shadow-sm">
+<span class="material-symbols-outlined text-[20px]">add</span>
+                Add Property
+            </button>
+</div>
+<!-- Footer Tabs -->
+<div class="mt-auto flex flex-col gap-1 px-3 pb-4">
+<a class="text-slate-600 dark:text-slate-400 flex items-center px-4 py-3 hover:bg-slate-100 dark:hover:bg-slate-800 rounded-lg hover:border-slate-400 dark:hover:border-slate-600 transition-all scale-98 active:scale-95 transition-transform" href="#">
+<span class="material-symbols-outlined mr-3">contact_support</span>
+<span class="font-label-md text-label-md">Support</span>
+</a>
+<a class="text-slate-600 dark:text-slate-400 flex items-center px-4 py-3 hover:bg-slate-100 dark:hover:bg-slate-800 rounded-lg hover:border-slate-400 dark:hover:border-slate-600 transition-all scale-98 active:scale-95 transition-transform" href="#">
+<span class="material-symbols-outlined mr-3">logout</span>
+<span class="font-label-md text-label-md">Sign Out</span>
+</a>
+</div>
+</aside>
+<!-- Main Canvas -->
+<main class="flex-1 lg:ml-[280px] h-full overflow-y-auto p-gutter lg:p-lg flex flex-col gap-lg bg-surface dark:bg-slate-900">
+<!-- Header Section -->
+<header class="flex flex-col sm:flex-row sm:items-end justify-between gap-md">
+<div>
+<h1 class="font-h1 text-h1 text-on-surface dark:text-slate-100 mb-xs">Overview</h1>
+<p class="font-body-md text-body-md text-secondary dark:text-slate-400">Welcome back. Here is the current status of your properties.</p>
+</div>
+<div class="flex items-center gap-sm">
+<span class="font-label-sm text-label-sm text-secondary dark:text-slate-400 bg-surface-container dark:bg-slate-800 py-2 px-4 rounded-full border border-outline-variant dark:border-slate-700">
+                    Oct 24, 2023
+                </span>
+</div>
+</header>
+<!-- Key Metrics Cards -->
+<section class="grid grid-cols-1 md:grid-cols-3 gap-gutter">
+<!-- Metric 1: Total Rooms -->
+<div class="bg-surface-container-lowest dark:bg-slate-800 border border-outline-variant dark:border-slate-700 rounded-xl p-md flex flex-col relative overflow-hidden group hover:border-primary transition-colors duration-300">
+<div class="flex justify-between items-start mb-lg">
+<span class="font-label-md text-label-md text-secondary dark:text-slate-400 uppercase tracking-wider">Total Rooms</span>
+<div class="w-10 h-10 rounded-full bg-surface-container dark:bg-slate-700 flex items-center justify-center text-primary dark:text-primary-fixed-dim group-hover:bg-primary-container transition-colors">
+<span class="material-symbols-outlined">meeting_room</span>
+</div>
+</div>
+<div class="flex items-baseline gap-sm">
+<span class="font-h1 text-h1 text-on-surface dark:text-slate-100">142</span>
+<span class="font-label-sm text-label-sm text-primary dark:text-primary-fixed-dim flex items-center">
+<span class="material-symbols-outlined text-[16px]">trending_up</span> +4 this month
+                    </span>
+</div>
+</div>
+<!-- Metric 2: Occupancy -->
+<div class="bg-surface-container-lowest dark:bg-slate-800 border border-outline-variant dark:border-slate-700 rounded-xl p-md flex flex-col relative overflow-hidden group hover:border-primary transition-colors duration-300">
+<div class="flex justify-between items-start mb-lg">
+<span class="font-label-md text-label-md text-secondary dark:text-slate-400 uppercase tracking-wider">Occupied vs Vacant</span>
+<div class="w-10 h-10 rounded-full bg-surface-container dark:bg-slate-700 flex items-center justify-center text-tertiary-container dark:text-tertiary-fixed-dim group-hover:bg-tertiary-fixed group-hover:text-tertiary-container transition-colors">
+<span class="material-symbols-outlined">hotel</span>
+</div>
+</div>
+<div class="flex items-baseline gap-sm mb-xs">
+<span class="font-h1 text-h1 text-on-surface dark:text-slate-100">86%</span>
+<span class="font-body-sm text-body-sm text-secondary dark:text-slate-400">Occupancy Rate</span>
+</div>
+<!-- Progress Bar -->
+<div class="w-full h-2 bg-surface-container dark:bg-slate-700 rounded-full overflow-hidden mt-auto">
+<div class="h-full bg-primary dark:bg-primary-fixed-dim" style="width: 86%;"></div>
+</div>
+<div class="flex justify-between mt-2 font-label-sm text-label-sm">
+<span class="text-primary dark:text-primary-fixed-dim">122 Occupied</span>
+<span class="text-secondary dark:text-slate-400">20 Vacant</span>
+</div>
+</div>
+<!-- Metric 3: Monthly Revenue -->
+<div class="bg-surface-container-lowest dark:bg-slate-800 border border-outline-variant dark:border-slate-700 rounded-xl p-md flex flex-col relative overflow-hidden group hover:border-primary transition-colors duration-300">
+<div class="flex justify-between items-start mb-lg">
+<span class="font-label-md text-label-md text-secondary dark:text-slate-400 uppercase tracking-wider">Monthly Revenue</span>
+<div class="w-10 h-10 rounded-full bg-surface-container dark:bg-slate-700 flex items-center justify-center text-primary-fixed-dim group-hover:bg-primary-container transition-colors">
+<span class="material-symbols-outlined">payments</span>
+</div>
+</div>
+<div class="flex items-baseline gap-sm">
+<span class="font-h1 text-h1 text-on-surface dark:text-slate-100">$42.5k</span>
+<span class="font-label-sm text-label-sm text-primary dark:text-primary-fixed-dim flex items-center">
+<span class="material-symbols-outlined text-[16px]">trending_up</span> 12% YoY
+                    </span>
+</div>
+</div>
+</section>
+<!-- Charts & Listings Grid -->
+<div class="grid grid-cols-1 xl:grid-cols-3 gap-gutter items-start">
+<!-- Monthly Revenue Chart (Spans 2 cols on XL) -->
+<section class="xl:col-span-2 bg-surface-container-lowest dark:bg-slate-800 border border-outline-variant dark:border-slate-700 rounded-xl p-md flex flex-col h-[400px]">
+<div class="flex justify-between items-center mb-lg">
+<h2 class="font-h3 text-h3 text-on-surface dark:text-slate-100">Revenue Trend</h2>
+<button class="p-2 text-secondary dark:text-slate-400 hover:text-on-surface dark:hover:text-slate-100 transition-colors rounded-lg hover:bg-surface-container dark:hover:bg-slate-700">
+<span class="material-symbols-outlined">more_horiz</span>
+</button>
+</div>
+<!-- Faux Bar Chart -->
+<div class="flex-1 flex items-end justify-between gap-2 pt-6 relative border-b border-surface-container-highest dark:border-slate-700 pb-2">
+<!-- Grid Lines -->
+<div class="absolute w-full h-full flex flex-col justify-between pointer-events-none pb-8 opacity-40">
+<div class="w-full h-px bg-outline-variant dark:bg-slate-700"></div>
+<div class="w-full h-px bg-outline-variant dark:bg-slate-700"></div>
+<div class="w-full h-px bg-outline-variant dark:bg-slate-700"></div>
+<div class="w-full h-px bg-outline-variant dark:bg-slate-700"></div>
+</div>
+<!-- Bars -->
+<div class="w-full flex flex-col items-center gap-2 z-10 group">
+<div class="w-full max-w-[48px] bg-secondary-container dark:bg-slate-700 rounded-t-sm h-[40%] group-hover:bg-primary-fixed-dim dark:group-hover:bg-teal-700 transition-colors cursor-pointer relative">
+<div class="absolute -top-8 left-1/2 -translate-x-1/2 bg-inverse-surface dark:bg-slate-200 text-inverse-on-surface dark:text-slate-900 font-label-sm text-label-sm px-2 py-1 rounded opacity-0 group-hover:opacity-100 transition-opacity whitespace-nowrap">$24k</div>
+</div>
+<span class="font-label-sm text-label-sm text-secondary dark:text-slate-400">May</span>
+</div>
+<div class="w-full flex flex-col items-center gap-2 z-10 group">
+<div class="w-full max-w-[48px] bg-secondary-container dark:bg-slate-700 rounded-t-sm h-[55%] group-hover:bg-primary-fixed-dim dark:group-hover:bg-teal-700 transition-colors cursor-pointer relative">
+<div class="absolute -top-8 left-1/2 -translate-x-1/2 bg-inverse-surface dark:bg-slate-200 text-inverse-on-surface dark:text-slate-900 font-label-sm text-label-sm px-2 py-1 rounded opacity-0 group-hover:opacity-100 transition-opacity whitespace-nowrap">$31k</div>
+</div>
+<span class="font-label-sm text-label-sm text-secondary dark:text-slate-400">Jun</span>
+</div>
+<div class="w-full flex flex-col items-center gap-2 z-10 group">
+<div class="w-full max-w-[48px] bg-secondary-container dark:bg-slate-700 rounded-t-sm h-[70%] group-hover:bg-primary-fixed-dim dark:group-hover:bg-teal-700 transition-colors cursor-pointer relative">
+<div class="absolute -top-8 left-1/2 -translate-x-1/2 bg-inverse-surface dark:bg-slate-200 text-inverse-on-surface dark:text-slate-900 font-label-sm text-label-sm px-2 py-1 rounded opacity-0 group-hover:opacity-100 transition-opacity whitespace-nowrap">$38k</div>
+</div>
+<span class="font-label-sm text-label-sm text-secondary dark:text-slate-400">Jul</span>
+</div>
+<div class="w-full flex flex-col items-center gap-2 z-10 group">
+<div class="w-full max-w-[48px] bg-primary dark:bg-teal-600 rounded-t-sm h-[85%] cursor-pointer relative shadow-[0_4px_20px_rgba(0,101,101,0.2)]">
+<div class="absolute -top-8 left-1/2 -translate-x-1/2 bg-inverse-surface dark:bg-slate-200 text-inverse-on-surface dark:text-slate-900 font-label-sm text-label-sm px-2 py-1 rounded whitespace-nowrap">$45k</div>
+</div>
+<span class="font-label-sm text-label-sm text-on-surface dark:text-slate-100 font-semibold">Aug</span>
+</div>
+<div class="w-full flex flex-col items-center gap-2 z-10 group">
+<div class="w-full max-w-[48px] bg-secondary-container dark:bg-slate-700 rounded-t-sm h-[65%] group-hover:bg-primary-fixed-dim dark:group-hover:bg-teal-700 transition-colors cursor-pointer relative">
+<div class="absolute -top-8 left-1/2 -translate-x-1/2 bg-inverse-surface dark:bg-slate-200 text-inverse-on-surface dark:text-slate-900 font-label-sm text-label-sm px-2 py-1 rounded opacity-0 group-hover:opacity-100 transition-opacity whitespace-nowrap">$36k</div>
+</div>
+<span class="font-label-sm text-label-sm text-secondary dark:text-slate-400">Sep</span>
+</div>
+<div class="w-full flex flex-col items-center gap-2 z-10 group">
+<div class="w-full max-w-[48px] bg-secondary-container dark:bg-slate-700 rounded-t-sm h-[80%] group-hover:bg-primary-fixed-dim dark:group-hover:bg-teal-700 transition-colors cursor-pointer relative">
+<div class="absolute -top-8 left-1/2 -translate-x-1/2 bg-inverse-surface dark:bg-slate-200 text-inverse-on-surface dark:text-slate-900 font-label-sm text-label-sm px-2 py-1 rounded opacity-0 group-hover:opacity-100 transition-opacity whitespace-nowrap">$42.5k</div>
+</div>
+<span class="font-label-sm text-label-sm text-secondary dark:text-slate-400">Oct</span>
+</div>
+</div>
+</section>
+<!-- 'Your Listings' Section (Spans 1 col on XL) -->
+<section class="xl:col-span-1 bg-surface-container-lowest dark:bg-slate-800 border border-outline-variant dark:border-slate-700 rounded-xl flex flex-col h-full overflow-hidden">
+<div class="p-md flex justify-between items-center border-b border-surface-container-highest dark:border-slate-700 bg-surface-bright dark:bg-slate-800/50">
+<h2 class="font-h3 text-h3 text-on-surface dark:text-slate-100">Your Listings</h2>
+<button class="bg-primary text-on-primary font-label-sm text-label-sm px-3 py-1.5 rounded-lg hover:bg-primary-fixed-variant transition-colors flex items-center gap-1 shadow-sm">
+<span class="material-symbols-outlined text-[16px]">add</span>
+                        Add Room
+                    </button>
+</div>
+<!-- Listings List -->
+<div class="flex-1 overflow-y-auto flex flex-col p-2 gap-1 bg-surface-container-low dark:bg-slate-900/50">
+<!-- Room Item 1 -->
+<div class="bg-surface-container-lowest dark:bg-slate-800 p-3 rounded-lg border border-transparent hover:border-outline-variant dark:hover:border-slate-600 transition-all flex items-center gap-4 cursor-pointer group shadow-[0px_2px_4px_rgba(0,0,0,0.02)]">
+<div class="w-16 h-16 rounded-md overflow-hidden bg-surface-variant shrink-0">
+<img alt="Room 101" class="w-full h-full object-cover" data-alt="A clean, brightly lit hostel dormitory room showcasing minimalist bunk beds with crisp white linens. Sunlight streams through a large window, highlighting the flawless wooden floors and subtle teal accent wall. The composition is highly structured and organized, reflecting a premium, well-managed property aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAserQLObjWnk5I5Xb14PuIdSlkj3RVXkIqzGjqIRzfi-OVnQDCehr9gypiN3P73QkWV3b2Ewm_4-MdxJyIqmlVPmCMrB7VnqyL56bnU8AtUxU5hVHF67QO5mD4QUdHUbTQYWjFvJ6Bv745S1CEn81wPjkwve524Jeaa1KvWpem6TnRmgIRoQeFTYLZOye8pUIItqCMCLbcvQAJHtsddN3E8C4ZNnwWc1YLSyPCjxtCtGN2J_cp4fz3m8kcHa8eG8OEWvVLOGrw3VBe"/>
+</div>
+<div class="flex-1 min-w-0">
+<div class="flex justify-between items-start mb-1">
+<h3 class="font-label-md text-label-md text-on-surface dark:text-slate-100 truncate">Dormitory A - 101</h3>
+<span class="bg-primary/10 dark:bg-primary-fixed-dim/20 text-primary dark:text-primary-fixed-dim border border-primary/20 dark:border-primary-fixed-dim/30 font-label-sm text-label-sm px-2 py-0.5 rounded-full shrink-0">Available</span>
+</div>
+<div class="flex items-center gap-3 font-body-sm text-body-sm text-secondary dark:text-slate-400">
+<span class="flex items-center gap-1"><span class="material-symbols-outlined text-[14px]">group</span> 6 Beds</span>
+<span class="flex items-center gap-1"><span class="material-symbols-outlined text-[14px]">ac_unit</span></span>
+<span class="flex items-center gap-1"><span class="material-symbols-outlined text-[14px]">wifi</span></span>
+</div>
+</div>
+<div class="text-right shrink-0">
+<div class="font-label-md text-label-md text-on-surface dark:text-slate-100">$25</div>
+<div class="font-label-sm text-label-sm text-secondary dark:text-slate-400">/night</div>
+</div>
+</div>
+<!-- Room Item 2 -->
+<div class="bg-surface-container-lowest dark:bg-slate-800 p-3 rounded-lg border border-transparent hover:border-outline-variant dark:hover:border-slate-600 transition-all flex items-center gap-4 cursor-pointer group shadow-[0px_2px_4px_rgba(0,0,0,0.02)] opacity-80 grayscale-[20%]">
+<div class="w-16 h-16 rounded-md overflow-hidden bg-surface-variant shrink-0">
+<img alt="Room 205" class="w-full h-full object-cover" data-alt="A modern, compact private hostel room featuring a sleek double bed and minimalist industrial decor. The lighting is slightly moody but professional, with slate grey tones and precise architectural lines. The image conveys a secure, private, and highly efficient hospitality environment." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDR85N2LGa7uXy8OSHPJyREvveky2MDiELNMS63NX4jrbN2KFvuvpUH-qeT9JMIVdIhjvweHZ9vHiRBmaNf_yAxxw5edOHMC56Y_6coGWTgt2pIfSb4Tqx4seuiyQEVwHSfN9v-MAuQXEQUBM0BiWvIVJROOAGTJZOTpdYlZKnZNqu9x1gSkn5v5DEHo-ptmFj45wL8VHekFfCZWtvwGaZnUW94ZdOTB-uZmTf9Pf3Pk_LOkfiJDdJ0jkViW4FYx3lazFj0Asqnl-iX"/>
+</div>
+<div class="flex-1 min-w-0">
+<div class="flex justify-between items-start mb-1">
+<h3 class="font-label-md text-label-md text-on-surface dark:text-slate-100 truncate">Private Suite - 205</h3>
+<span class="bg-error-container dark:bg-red-900/30 text-on-error-container dark:text-red-300 border border-error-container dark:border-red-800 font-label-sm text-label-sm px-2 py-0.5 rounded-full shrink-0">Full</span>
+</div>
+<div class="flex items-center gap-3 font-body-sm text-body-sm text-secondary dark:text-slate-400">
+<span class="flex items-center gap-1"><span class="material-symbols-outlined text-[14px]">person</span> 2 Beds</span>
+<span class="flex items-center gap-1"><span class="material-symbols-outlined text-[14px]">ac_unit</span></span>
+<span class="flex items-center gap-1"><span class="material-symbols-outlined text-[14px]">tv</span></span>
+</div>
+</div>
+<div class="text-right shrink-0">
+<div class="font-label-md text-label-md text-on-surface dark:text-slate-100">$85</div>
+<div class="font-label-sm text-label-sm text-secondary dark:text-slate-400">/night</div>
+</div>
+</div>
+<!-- Room Item 3 -->
+<div class="bg-surface-container-lowest dark:bg-slate-800 p-3 rounded-lg border border-transparent hover:border-outline-variant dark:hover:border-slate-600 transition-all flex items-center gap-4 cursor-pointer group shadow-[0px_2px_4px_rgba(0,0,0,0.02)]">
+<div class="w-16 h-16 rounded-md overflow-hidden bg-surface-variant shrink-0">
+<img alt="Room 102" class="w-full h-full object-cover" data-alt="An expansive, high-ceilinged hostel common room transitioning into a sleeping area. Clean lines, neutral slate flooring, and structured deep teal partition walls define the space. The soft, diffuse natural light creates a welcoming yet highly regulated and clean atmosphere typical of modern premium property management." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBK4OCOgp2Wbi4StxFiDeec-XUBY0j26EPTTB-zK1IAHf7eW9nP1bt_q0TZZQ8FbTBaIygOo3srJlBSwvcv6PfydwUOGYLplSeSiPddKfS84SPqwTi6Acd4oxbmKDYJfaw0Si_5ACazbHhvvxqWzuqX7ttP2MjMz1NUULjrxI1ryiU96pkfZAq7Y8GOLJqT8KCmF5EZ8tMTcH-GGxA2IG8TJnqV7jD_tO5sEWXoCsINznM2nlBlPqgme1NYItYepqAMdIiD03JGLpjU"/>
+</div>
+<div class="flex-1 min-w-0">
+<div class="flex justify-between items-start mb-1">
+<h3 class="font-label-md text-label-md text-on-surface dark:text-slate-100 truncate">Dormitory B - 102</h3>
+<span class="bg-primary/10 dark:bg-primary-fixed-dim/20 text-primary dark:text-primary-fixed-dim border border-primary/20 dark:border-primary-fixed-dim/30 font-label-sm text-label-sm px-2 py-0.5 rounded-full shrink-0">Available</span>
+</div>
+<div class="flex items-center gap-3 font-body-sm text-body-sm text-secondary dark:text-slate-400">
+<span class="flex items-center gap-1"><span class="material-symbols-outlined text-[14px]">group</span> 8 Beds</span>
+<span class="flex items-center gap-1"><span class="material-symbols-outlined text-[14px]">wifi</span></span>
+</div>
+</div>
+<div class="text-right shrink-0">
+<div class="font-label-md text-label-md text-on-surface dark:text-slate-100">$20</div>
+<div class="font-label-sm text-label-sm text-secondary dark:text-slate-400">/night</div>
+</div>
+</div>
+</div>
+<div class="p-3 border-t border-surface-container-highest dark:border-slate-700 bg-surface-bright dark:bg-slate-800/50 text-center">
+<a class="font-label-md text-label-md text-primary dark:text-primary-fixed-dim hover:text-primary-fixed-variant dark:hover:text-primary-fixed transition-colors" href="#">View All Listings</a>
+</div>
+</section>
+</div>
+</main>
+</body></html>

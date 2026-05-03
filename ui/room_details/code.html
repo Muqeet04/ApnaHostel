@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Tenant Portal - Room Details</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              "colors": {
+                      "on-tertiary-fixed-variant": "#733512",
+                      "inverse-primary": "#76d6d5",
+                      "on-tertiary": "#ffffff",
+                      "inverse-surface": "#2d3133",
+                      "outline": "#6e7979",
+                      "on-primary-fixed": "#002020",
+                      "surface-tint": "#006a6a",
+                      "on-tertiary-fixed": "#341100",
+                      "on-background": "#191c1e",
+                      "surface-variant": "#e0e3e5",
+                      "primary-container": "#008080",
+                      "surface-container-highest": "#e0e3e5",
+                      "secondary": "#515f74",
+                      "primary-fixed-dim": "#76d6d5",
+                      "primary": "#006565",
+                      "on-secondary": "#ffffff",
+                      "surface": "#f7f9fb",
+                      "secondary-fixed-dim": "#b9c7df",
+                      "background": "#f7f9fb",
+                      "on-surface-variant": "#3e4949",
+                      "on-secondary-fixed-variant": "#3a485b",
+                      "on-secondary-container": "#57657a",
+                      "primary-fixed": "#93f2f2",
+                      "surface-bright": "#f7f9fb",
+                      "on-primary-container": "#e3fffe",
+                      "error": "#ba1a1a",
+                      "on-surface": "#191c1e",
+                      "tertiary-container": "#a96039",
+                      "on-tertiary-container": "#fff9f7",
+                      "tertiary-fixed-dim": "#ffb692",
+                      "tertiary-fixed": "#ffdbcb",
+                      "surface-container-lowest": "#ffffff",
+                      "tertiary": "#8b4823",
+                      "secondary-fixed": "#d5e3fc",
+                      "on-error": "#ffffff",
+                      "surface-container-high": "#e6e8ea",
+                      "surface-container-low": "#f2f4f6",
+                      "on-secondary-fixed": "#0d1c2e",
+                      "on-primary-fixed-variant": "#004f4f",
+                      "outline-variant": "#bdc9c8",
+                      "on-error-container": "#93000a",
+                      "surface-container": "#eceef0",
+                      "surface-dim": "#d8dadc",
+                      "error-container": "#ffdad6",
+                      "secondary-container": "#d5e3fc",
+                      "on-primary": "#ffffff",
+                      "inverse-on-surface": "#eff1f3"
+              },
+              "borderRadius": {
+                      "DEFAULT": "0.125rem",
+                      "lg": "0.25rem",
+                      "xl": "0.5rem",
+                      "full": "0.75rem"
+              },
+              "spacing": {
+                      "xs": "4px",
+                      "sm": "12px",
+                      "md": "24px",
+                      "margin": "32px",
+                      "xl": "64px",
+                      "gutter": "24px",
+                      "lg": "40px",
+                      "base": "8px"
+              },
+              "fontFamily": {
+                      "label-md": ["Inter"],
+                      "h1": ["Inter"],
+                      "h3": ["Inter"],
+                      "label-sm": ["Inter"],
+                      "body-lg": ["Inter"],
+                      "body-md": ["Inter"],
+                      "h2": ["Inter"],
+                      "body-sm": ["Inter"]
+              },
+              "fontSize": {
+                      "label-md": ["14px", {"lineHeight": "20px", "letterSpacing": "0.05em", "fontWeight": "500"}],
+                      "h1": ["36px", {"lineHeight": "44px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                      "h3": ["24px", {"lineHeight": "32px", "fontWeight": "600"}],
+                      "label-sm": ["12px", {"lineHeight": "16px", "fontWeight": "600"}],
+                      "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}],
+                      "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                      "h2": ["30px", {"lineHeight": "38px", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                      "body-sm": ["14px", {"lineHeight": "20px", "fontWeight": "400"}]
+              }
+            }
+          }
+        }
+    </script>
+<style>
+        body { background-color: theme('colors.background'); }
+    </style>
+</head>
+<body class="antialiased text-on-background min-h-screen flex flex-col">
+<nav class="bg-white dark:bg-slate-950 border-b border-slate-200 dark:border-slate-800 shadow-sm dark:shadow-none font-inter text-sm tracking-tight z-50 sticky top-0 w-full">
+<div class="flex justify-between items-center px-8 h-16 w-full max-w-7xl mx-auto">
+<div class="flex items-center gap-xl">
+<span class="text-2xl font-black text-teal-700 dark:text-teal-500">StayHostel</span>
+<div class="hidden md:flex items-center gap-md h-full pt-4">
+<a class="text-teal-700 dark:text-teal-400 border-b-2 border-teal-700 pb-2 active:scale-95 duration-150" href="#">Search</a>
+<a class="text-slate-500 dark:text-slate-400 hover:text-teal-600 hover:text-teal-600 dark:hover:text-teal-300 transition-all active:scale-95 duration-150" href="#">Bookings</a>
+<a class="text-slate-500 dark:text-slate-400 hover:text-teal-600 hover:text-teal-600 dark:hover:text-teal-300 transition-all active:scale-95 duration-150" href="#">Profile</a>
+<a class="text-slate-500 dark:text-slate-400 hover:text-teal-600 hover:text-teal-600 dark:hover:text-teal-300 transition-all active:scale-95 duration-150" href="#">Help</a>
+</div>
+</div>
+<div class="flex items-center gap-md">
+<div class="flex items-center gap-sm text-slate-500 dark:text-slate-400">
+<span class="material-symbols-outlined cursor-pointer hover:text-teal-600 transition-all">notifications</span>
+<span class="material-symbols-outlined cursor-pointer hover:text-teal-600 transition-all">account_circle</span>
+</div>
+<button class="font-label-md text-label-md text-teal-600 dark:text-teal-400 border border-slate-200 dark:border-slate-800 rounded-lg px-4 py-2 hover:bg-slate-50 transition-all active:scale-95 duration-150">
+                    Sign Out
+                </button>
+</div>
+</div>
+</nav>
+<main class="flex-1 w-full max-w-[1440px] mx-auto px-margin py-xl grid grid-cols-1 md:grid-cols-12 gap-gutter">
+<div class="md:col-span-8 flex flex-col gap-lg">
+<header class="flex flex-col gap-xs">
+<div class="flex items-center gap-sm mb-2">
+<span class="bg-primary-container/10 text-primary border border-primary/20 px-3 py-1 rounded-full font-label-sm text-label-sm uppercase tracking-wider">Available Now</span>
+<span class="bg-surface-container-high text-on-surface-variant border border-outline-variant px-3 py-1 rounded-full font-label-sm text-label-sm uppercase tracking-wider">Private Room</span>
+</div>
+<h1 class="font-h1 text-h1 text-on-background">Deluxe Private En-Suite</h1>
+<p class="font-body-lg text-body-lg text-on-surface-variant flex items-center gap-xs">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">location_on</span>
+                    Mitte District, Berlin • 2 Guests • 1 Bedroom • 1 Private Bath
+                </p>
+</header>
+<section class="grid grid-cols-1 md:grid-cols-3 gap-sm h-[400px] rounded-xl overflow-hidden bg-surface-container">
+<div class="md:col-span-2 h-full w-full bg-surface-variant">
+<img alt="Main bedroom view" class="w-full h-full object-cover" data-alt="A bright, modern private hostel room flooded with natural daylight from a large window. The room features a neatly made bed with crisp white linens and a deep teal throw blanket, reflecting the corporate modern aesthetic. Minimalist light wood furniture, including a functional workspace desk and a sleek wardrobe, sits against clean, pale slate walls. The atmosphere is professional, tranquil, and highly functional, perfectly suited for a reliable extended stay. High-end architectural photography style." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDNI_6IoGhWzTO5ag_VdVtnQZdMHAcAOxPNIoNcSa56KJIWVUjomBX5wKHpqEHaV70K234VChJnVmlOBkP8NFYPz_f4P14Br0HIxo1nZpIMQ4C_NakRVhjg7u0kN-vV_6-e_kapa6RgD0jhtoBh4PLiNxHUSg6zuQLUVbw_wFp9TPWR3wjD7AAFF5QuvOWigy8rmDzs3Kf7KwmsBT7mWyKNv1aG_UF5b47kX5haxhoZSkizGea1ksf1KF2DypxRL9RRwduxR0D6LSdp"/>
+</div>
+<div class="flex flex-col gap-sm h-full w-full">
+<div class="h-1/2 w-full bg-surface-variant">
+<img alt="Bathroom view" class="w-full h-full object-cover" data-alt="A pristine, contemporary en-suite bathroom illuminated by soft, high-key white lighting. The space showcases seamless white subway tiles with subtle dark grout lines, a frameless glass shower enclosure, and a modern floating vanity. A stack of fresh white towels and a small potted plant add a touch of warmth to the otherwise utilitarian and hygienic environment. The design prioritizes cleanliness and efficiency, utilizing a bright, light-mode visual palette to convey absolute reliability." src="https://lh3.googleusercontent.com/aida-public/AB6AXuD_ApdmAnzPussfQ15981mCyA7KlErrtf1JmlyWayV-Z66a9v0aEIvOpjxbyGERGwEtQYtjwDbkJbRMnRPVsOB7rYfFx58z7Y3r2g23iNqEBNpEPTPUKdgY1QqbW_PJQyZwDd2-jzwOapPT046AF9ELFdQMB17hM5piSTo1oTd-mqfJ6k4joGcu8XIAAwoACY8GjyHpHP6jZPXceTI5TOCYX__F9-utlgp7DM0Qa26HRoUCog3vK8XntS0kWX34RtuKfCV0lS35MwBX"/>
+</div>
+<div class="h-1/2 w-full bg-surface-variant relative">
+<img alt="Shared Kitchen view" class="w-full h-full object-cover" data-alt="A sophisticated communal kitchen and lounge area designed for modern professionals and digital nomads. The space features expansive white quartz countertops, stainless steel appliances, and sleek deep teal bar stools. Large windows provide ample natural light, enhancing the airy, uncluttered layout. The aesthetic is clean, flat-plus, and highly organized, emphasizing operational efficiency and a premium user experience without unnecessary decoration. The mood is calm, collaborative, and impeccably maintained." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDDEt6aDuHbV9XczxnaPOSEAulcXPaylyVZuspXfqVh9EXssynfvTJhm_igOwPGmyCPo46qiNHHYm2vrga2GVZD_D_ehdD8Mt73QIwah8GOiUGweAYd_0AzRwjI1NPH61B7wfDs46woUDC7X8Te5CJPMxk2q4vfyV6usMqgnwkyGvuGWfqKU5kvIo1-Vlrk7I2LAScN02I-HI_ksLWugtFfvVcp9JDiee7CpyCQj1k3k33QHIGCMOqYKfThJqVZW1Z0eZyrtJ4WYBnH"/>
+<div class="absolute inset-0 bg-on-background/40 flex items-center justify-center cursor-pointer hover:bg-on-background/50 transition-colors">
+<span class="font-label-md text-label-md text-on-primary flex items-center gap-xs">
+<span class="material-symbols-outlined">grid_view</span> Show all photos
+                            </span>
+</div>
+</div>
+</div>
+</section>
+<section class="flex flex-col gap-sm border-b border-outline-variant pb-lg">
+<h2 class="font-h3 text-h3 text-on-background">About this room</h2>
+<p class="font-body-md text-body-md text-on-surface-variant max-w-3xl">
+                    Experience privacy and comfort in our Deluxe En-Suite, designed specifically for longer-term stays and remote professionals. This thoughtfully arranged space prioritizes functionality without sacrificing aesthetic appeal. Enjoy a dedicated workspace, high-speed connectivity, and absolute quiet. The room is serviced weekly, ensuring a pristine environment so you can focus on your work or explorations.
+                </p>
+</section>
+<section class="flex flex-col gap-md border-b border-outline-variant pb-lg">
+<h2 class="font-h3 text-h3 text-on-background">Amenities</h2>
+<div class="grid grid-cols-2 md:grid-cols-3 gap-md">
+<div class="flex items-center gap-sm font-body-md text-body-md text-on-surface-variant">
+<span class="material-symbols-outlined text-primary">wifi</span> High-speed Wi-Fi
+                    </div>
+<div class="flex items-center gap-sm font-body-md text-body-md text-on-surface-variant">
+<span class="material-symbols-outlined text-primary">desk</span> Dedicated Workspace
+                    </div>
+<div class="flex items-center gap-sm font-body-md text-body-md text-on-surface-variant">
+<span class="material-symbols-outlined text-primary">ac_unit</span> Air Conditioning
+                    </div>
+<div class="flex items-center gap-sm font-body-md text-body-md text-on-surface-variant">
+<span class="material-symbols-outlined text-primary">kitchen</span> Shared Kitchen Access
+                    </div>
+<div class="flex items-center gap-sm font-body-md text-body-md text-on-surface-variant">
+<span class="material-symbols-outlined text-primary">local_laundry_service</span> On-site Laundry
+                    </div>
+<div class="flex items-center gap-sm font-body-md text-body-md text-on-surface-variant">
+<span class="material-symbols-outlined text-primary">security</span> 24/7 Security
+                    </div>
+</div>
+</section>
+<section class="flex flex-col gap-sm pb-xl">
+<h2 class="font-h3 text-h3 text-on-background">Location</h2>
+<p class="font-body-md text-body-md text-on-surface-variant">Mitte District, Berlin, Germany</p>
+<div class="w-full h-[320px] rounded-xl overflow-hidden border border-outline-variant bg-surface-container relative">
+<img alt="Map location" class="w-full h-full object-cover opacity-80" data-alt="A clean, modern digital map interface displaying a city layout. The map uses a minimalist color scheme with soft slate grays for roads, pale teal for water bodies, and subtle off-white for land masses. A distinct, deep teal location pin marks a specific property in a central neighborhood. The design is strictly functional, avoiding heavy shadows or realistic textures, aligning with a corporate, data-driven dashboard aesthetic. High clarity and precise typography are evident in the street labels." data-location="Berlin, Germany" src="https://lh3.googleusercontent.com/aida-public/AB6AXuB7is0w2ri1tIvDMdzQ_3LHiWV8-H4mEG29VYjBi3WgT3pJjxjJ8EftaLJ86eA4pneFxvGNRmFx3vc778yg596VMoFhe5O6ejnJZPr6O4NHj4t_X5W6FES6xREcFEZPK4AEtDuVQVxP2a1yXSf9D7mDiYNeEBOOA0wJmj6Atqthu3kGO0zwhbwqFZFTfCRgTmETEIFqKWMDBWXx8H8NhLij83LgeTH2YFAXEeh4VmrBR2MDqhYsivJmzPFYv_LJJRf9yT1xu32MEXWp"/>
+</div>
+</section>
+</div>
+<div class="md:col-span-4 relative">
+<div class="sticky top-[100px] bg-surface-container-lowest border border-outline-variant rounded-xl p-md shadow-[0_4px_20px_rgba(0,0,0,0.05)] flex flex-col gap-md">
+<div class="flex items-baseline gap-xs">
+<span class="font-h2 text-h2 text-on-background">€850</span>
+<span class="font-body-md text-body-md text-on-surface-variant">/ month</span>
+</div>
+<div class="flex flex-col rounded-lg border border-outline-variant overflow-hidden">
+<div class="flex border-b border-outline-variant">
+<div class="flex-1 p-sm border-r border-outline-variant focus-within:bg-surface transition-colors cursor-text">
+<label class="block font-label-sm text-label-sm text-on-surface-variant mb-1 uppercase">Check-in</label>
+<input class="w-full bg-transparent border-none p-0 focus:ring-0 font-body-sm text-body-sm text-on-background outline-none" placeholder="Add date" type="text"/>
+</div>
+<div class="flex-1 p-sm focus-within:bg-surface transition-colors cursor-text">
+<label class="block font-label-sm text-label-sm text-on-surface-variant mb-1 uppercase">Check-out</label>
+<input class="w-full bg-transparent border-none p-0 focus:ring-0 font-body-sm text-body-sm text-on-background outline-none" placeholder="Add date" type="text"/>
+</div>
+</div>
+<div class="p-sm focus-within:bg-surface transition-colors cursor-pointer flex justify-between items-center">
+<div>
+<label class="block font-label-sm text-label-sm text-on-surface-variant mb-1 uppercase">Guests</label>
+<div class="font-body-sm text-body-sm text-on-background">1 Guest</div>
+</div>
+<span class="material-symbols-outlined text-outline">expand_more</span>
+</div>
+</div>
+<button class="w-full bg-primary text-on-primary font-label-md text-label-md py-3 rounded-lg flex items-center justify-center gap-xs hover:bg-primary/90 transition-colors active:scale-[0.98]">
+                    Reserve Now
+                </button>
+<p class="font-body-sm text-body-sm text-on-surface-variant text-center">You won't be charged yet</p>
+<div class="flex flex-col gap-sm pt-sm border-t border-outline-variant">
+<div class="flex justify-between font-body-md text-body-md text-on-surface-variant">
+<span class="underline cursor-pointer">€850 x 1 month</span>
+<span>€850</span>
+</div>
+<div class="flex justify-between font-body-md text-body-md text-on-surface-variant">
+<span class="underline cursor-pointer">Service fee</span>
+<span>€42</span>
+</div>
+<div class="flex justify-between font-h3 text-h3 text-on-background pt-sm border-t border-outline-variant mt-xs">
+<span>Total</span>
+<span>€892</span>
+</div>
+</div>
+</div>
+</div>
+</main>
+</body></html>
